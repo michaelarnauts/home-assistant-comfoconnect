@@ -1,0 +1,410 @@
+{
+    "config": {
+        "error": {
+            "invalid_pin": "Nieprawidłowy PIN",
+            "invalid_host": "Nie znaleziono mostka ComfoConnect pod tym adresem",
+            "cannot_connect": "Nie można połączyć się z mostkiem. Sprawdź, czy jest włączony i osiągalny oraz czy nie korzysta z niego oficjalna aplikacja.",
+            "unknown": "Nieoczekiwany błąd"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "uuid": "Mostek"
+                },
+                "data_description": {
+                    "uuid": "Mostki znalezione w Twojej sieci. Wybierz ręczne wpisanie adresu, jeśli Twojego nie ma na liście."
+                },
+                "title": "Dodaj mostek ComfoConnect LAN C",
+                "description": "Wybierz mostek ComfoConnect LAN C z poniższej listy."
+            },
+            "manual": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "Nazwa hosta lub adres IP mostka."
+                },
+                "title": "Dodaj mostek ComfoConnect LAN C ręcznie",
+                "description": "Wprowadź nazwę hosta lub adres IP mostka ComfoConnect LAN C."
+            },
+            "enter_pin": {
+                "title": "Wprowadź PIN",
+                "description": "Wybrany mostek ComfoConnect LAN C nie używa domyślnego PIN-u. Wprowadź prawidłowy PIN.",
+                "data": {
+                    "pin": "PIN"
+                },
+                "data_description": {
+                    "pin": "PIN mostka ustawiony w aplikacji ComfoControl. Domyślnie jest to 0000."
+                }
+            },
+            "reauth_confirm": {
+                "title": "Zarejestruj ponownie",
+                "description": "Home Assistant nie jest już zarejestrowany w mostku {host}. Zarejestruj go ponownie, aby przywrócić połączenie; jeśli mostek nie używa domyślnego PIN-u, zostaniesz o niego poproszony."
+            }
+        },
+        "create_entry": {
+            "default": "Niektóre czujniki nie są włączone domyślnie. Możesz je włączyć w rejestrze encji po skonfigurowaniu integracji."
+        },
+        "abort": {
+            "reauth_successful": "Ponowne uwierzytelnienie powiodło się",
+            "cannot_connect": "Nie można połączyć się z mostkiem. Sprawdź, czy jest włączony i osiągalny oraz czy nie korzysta z niego oficjalna aplikacja.",
+            "already_configured": "Urządzenie jest już skonfigurowane",
+            "unknown": "Nieoczekiwany błąd"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "heating_season_active": {
+                "name": "Sezon grzewczy aktywny"
+            },
+            "cooling_season_active": {
+                "name": "Sezon chłodzenia aktywny"
+            },
+            "comfofond_ghe_present": {
+                "name": "ComfoFond GHE obecny"
+            },
+            "postheater_present": {
+                "name": "Nagrzewnica wtórna obecna"
+            },
+            "comfocool_state": {
+                "name": "Stan ComfoCool"
+            },
+            "active_alarms": {
+                "name": "Aktywne alarmy"
+            }
+        },
+        "button": {
+            "reset_errors": {
+                "name": "Resetuj błędy"
+            },
+            "cancel_boost": {
+                "name": "Anuluj tryb Boost"
+            },
+            "cancel_away": {
+                "name": "Anuluj tryb nieobecności"
+            }
+        },
+        "fan": {
+            "ventilation": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Automatyczny",
+                            "manual": "Ręczny"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "rmot_heating": {
+                "name": "Próg RMOT grzania"
+            },
+            "rmot_cooling": {
+                "name": "Próg RMOT chłodzenia"
+            },
+            "profile_temperature_warm": {
+                "name": "Temperatura profilu ciepłego"
+            },
+            "profile_temperature_normal": {
+                "name": "Temperatura profilu normalnego"
+            },
+            "profile_temperature_cool": {
+                "name": "Temperatura profilu chłodnego"
+            }
+        },
+        "select": {
+            "select_mode": {
+                "name": "Tryb wentylacji",
+                "state": {
+                    "auto": "Automatyczny",
+                    "manual": "Ręczny"
+                }
+            },
+            "bypass_mode": {
+                "name": "Tryb obejścia",
+                "state": {
+                    "auto": "Automatyczny",
+                    "on": "Włączony",
+                    "off": "Wyłączony"
+                }
+            },
+            "balance_mode": {
+                "name": "Tryb bilansu",
+                "state": {
+                    "balance": "Zbilansowany",
+                    "supply_only": "Tylko nawiew",
+                    "exhaust_only": "Tylko wywiew"
+                }
+            },
+            "temperature_profile": {
+                "name": "Profil temperatury",
+                "state": {
+                    "warm": "Ciepły",
+                    "normal": "Normalny",
+                    "cool": "Chłodny"
+                }
+            },
+            "temperature_profile_mode": {
+                "name": "Tryb profilu temperatury",
+                "state": {
+                    "adaptive": "Adaptacyjny",
+                    "fixed": "Stały"
+                }
+            },
+            "comfocool": {
+                "name": "Tryb ComfoCool",
+                "state": {
+                    "auto": "Automatyczny",
+                    "off": "Wyłączony"
+                }
+            },
+            "boost_timeout": {
+                "name": "Tryb Boost",
+                "state": {
+                    "off": "Wyłączony",
+                    "active": "Aktywny",
+                    "10": "10 minut",
+                    "20": "20 minut",
+                    "30": "30 minut",
+                    "40": "40 minut",
+                    "50": "50 minut",
+                    "60": "60 minut"
+                }
+            },
+            "away_timeout": {
+                "name": "Tryb nieobecności",
+                "state": {
+                    "off": "Wyłączony",
+                    "active": "Aktywny",
+                    "10": "10 minut",
+                    "20": "20 minut",
+                    "30": "30 minut",
+                    "40": "40 minut",
+                    "50": "50 minut",
+                    "60": "60 minut",
+                    "120": "2 godziny",
+                    "480": "8 godzin",
+                    "1440": "24 godziny",
+                    "10080": "7 dni",
+                    "20160": "14 dni"
+                }
+            },
+            "bypass_timeout": {
+                "name": "Timer obejścia",
+                "state": {
+                    "off": "Wyłączony",
+                    "active": "Aktywny",
+                    "10": "10 minut",
+                    "20": "20 minut",
+                    "30": "30 minut",
+                    "40": "40 minut",
+                    "50": "50 minut",
+                    "60": "60 minut"
+                }
+            },
+            "sensor_ventmode_temperature_passive": {
+                "name": "Wentylacja czujnikiem temperatury",
+                "state": {
+                    "auto": "Automatyczny",
+                    "on": "Włączony",
+                    "off": "Wyłączony"
+                }
+            },
+            "sensor_ventmode_humidity_comfort": {
+                "name": "Wentylacja komfortem wilgotności",
+                "state": {
+                    "auto": "Automatyczny",
+                    "on": "Włączony",
+                    "off": "Wyłączony"
+                }
+            },
+            "sensor_ventmode_humidity_protection": {
+                "name": "Wentylacja ochroną wilgotności",
+                "state": {
+                    "auto": "Automatyczny",
+                    "on": "Włączony",
+                    "off": "Wyłączony"
+                }
+            }
+        },
+        "sensor": {
+            "outside_humidity_after_preheater": {
+                "name": "Wilgotność zewnętrzna za nagrzewnicą wstępną"
+            },
+            "inside_temperature": {
+                "name": "Temperatura wewnętrzna"
+            },
+            "inside_humidity": {
+                "name": "Wilgotność wewnętrzna"
+            },
+            "current_rmot": {
+                "name": "Bieżąca RMOT"
+            },
+            "target_temperature": {
+                "name": "Temperatura docelowa"
+            },
+            "outside_temperature": {
+                "name": "Temperatura zewnętrzna"
+            },
+            "outside_humidity": {
+                "name": "Wilgotność zewnętrzna"
+            },
+            "supply_temperature": {
+                "name": "Temperatura nawiewu"
+            },
+            "supply_humidity": {
+                "name": "Wilgotność nawiewu"
+            },
+            "supply_fan_speed": {
+                "name": "Prędkość wentylatora nawiewnego"
+            },
+            "supply_fan_duty": {
+                "name": "Obciążenie wentylatora nawiewnego"
+            },
+            "exhaust_fan_speed": {
+                "name": "Prędkość wentylatora wywiewnego"
+            },
+            "exhaust_fan_duty": {
+                "name": "Obciążenie wentylatora wywiewnego"
+            },
+            "exhaust_temperature": {
+                "name": "Temperatura wywiewu"
+            },
+            "exhaust_humidity": {
+                "name": "Wilgotność wywiewu"
+            },
+            "supply_airflow": {
+                "name": "Przepływ nawiewu"
+            },
+            "exhaust_airflow": {
+                "name": "Przepływ wywiewu"
+            },
+            "bypass_state": {
+                "name": "Stan obejścia"
+            },
+            "days_to_replace_filter": {
+                "name": "Dni do wymiany filtra"
+            },
+            "ventilation_current_power_usage": {
+                "name": "Bieżący pobór mocy wentylacji"
+            },
+            "ventilation_total_energy_usage": {
+                "name": "Całkowite zużycie energii wentylacji"
+            },
+            "preheater_current_power_usage": {
+                "name": "Bieżący pobór mocy nagrzewnicy wstępnej"
+            },
+            "preheater_total_energy_usage": {
+                "name": "Całkowite zużycie energii nagrzewnicy wstępnej"
+            },
+            "analog_input_1": {
+                "name": "Wejście analogowe 1"
+            },
+            "analog_input_2": {
+                "name": "Wejście analogowe 2"
+            },
+            "analog_input_3": {
+                "name": "Wejście analogowe 3"
+            },
+            "analog_input_4": {
+                "name": "Wejście analogowe 4"
+            },
+            "airflow_constraint": {
+                "name": "Ograniczenie przepływu"
+            },
+            "comfofond_ghe_state": {
+                "name": "Stan ComfoFond GHE"
+            },
+            "comfofond_ground_temperature": {
+                "name": "Temperatura gruntu ComfoFond"
+            },
+            "comfofond_outdoor_air_temperature": {
+                "name": "Temperatura powietrza zewnętrznego ComfoFond"
+            },
+            "comfocool_condensor_temperature": {
+                "name": "Temperatura skraplacza ComfoCool"
+            },
+            "ventilation_year_energy_usage": {
+                "name": "Roczne zużycie energii wentylacji"
+            },
+            "preheater_year_energy_usage": {
+                "name": "Roczne zużycie energii nagrzewnicy wstępnej"
+            },
+            "avoided_heating_power": {
+                "name": "Uniknięta moc grzewcza"
+            },
+            "avoided_heating_year_energy": {
+                "name": "Uniknięta energia grzewcza (rok)"
+            },
+            "avoided_heating_total_energy": {
+                "name": "Uniknięta energia grzewcza (całkowita)"
+            },
+            "avoided_cooling_power": {
+                "name": "Uniknięta moc chłodnicza"
+            },
+            "avoided_cooling_year_energy": {
+                "name": "Uniknięta energia chłodnicza (rok)"
+            },
+            "avoided_cooling_total_energy": {
+                "name": "Uniknięta energia chłodnicza (całkowita)"
+            },
+            "postheater_state": {
+                "name": "Stan nagrzewnicy wtórnej"
+            },
+            "temperature_before_postheater": {
+                "name": "Temperatura przed nagrzewnicą wtórną"
+            },
+            "sensor_based_ventilation_state": {
+                "name": "Stan wentylacji opartej na czujnikach",
+                "state": {
+                    "disabled": "Wyłączona",
+                    "active": "Aktywna",
+                    "overruling": "Nadrzędna"
+                }
+            }
+        }
+    },
+    "selector": {
+        "bridge": {
+            "options": {
+                "manual": "Wprowadź adres mostka"
+            }
+        }
+    },
+    "services": {
+        "start_boost": {
+            "name": "Rozpocznij tryb Boost",
+            "description": "Uruchamia tryb Boost na wybrany czas. Użyj przycisku Anuluj tryb Boost lub opcji Wyłączony w selektorze Tryb Boost, aby zakończyć go wcześniej.",
+            "fields": {
+                "duration": {
+                    "name": "Czas trwania",
+                    "description": "Jak długo tryb Boost ma pozostać włączony."
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "access_denied": {
+            "message": "Mostek odmówił dostępu. Zarejestruj Home Assistant w mostku ponownie."
+        },
+        "device_info_failed": {
+            "message": "Mostek nie zwrócił informacji o urządzeniu."
+        },
+        "set_failed": {
+            "message": "Nie udało się ustawić {entity}: {error}"
+        },
+        "press_failed": {
+            "message": "Nie udało się nacisnąć {entity}: {error}"
+        },
+        "set_speed_failed": {
+            "message": "Nie udało się ustawić prędkości wentylatora: {error}"
+        },
+        "set_preset_mode_failed": {
+            "message": "Nie udało się ustawić trybu presetu: {error}"
+        },
+        "start_boost_failed": {
+            "message": "Nie udało się uruchomić trybu Boost: {error}"
+        }
+    }
+}
