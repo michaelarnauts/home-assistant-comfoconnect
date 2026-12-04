@@ -1,4 +1,4 @@
-"""Every entity is named through its translation key, in English, Dutch and German."""
+"""Every entity is named through its translation key, in English, Dutch, German and Polish."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def load(name: str) -> dict:
     return json.loads((COMPONENT / name).read_text())["entity"]
 
 
-@pytest.mark.parametrize("name", ["strings.json", "translations/en.json", "translations/nl.json", "translations/de.json"])
+@pytest.mark.parametrize("name", ["strings.json", "translations/en.json", "translations/nl.json", "translations/de.json", "translations/pl.json"])
 def test_every_entity_and_option_is_translated(name: str) -> None:
     """Each entity has a translated name, and each select option and enum state a translated state."""
     translations = load(name)
@@ -97,7 +97,11 @@ def registered_button(entity_registry: er.EntityRegistry) -> None:
 
 @pytest.mark.parametrize(
     ("language", "button_name", "sensor_name"),
-    [("nl", "ComfoAirQ Boost annuleren", "ComfoAirQ Binnentemperatuur"), ("de", "ComfoAirQ Party Timer beenden", "ComfoAirQ Innentemperatur")],
+    [
+        ("nl", "ComfoAirQ Boost annuleren", "ComfoAirQ Binnentemperatuur"),
+        ("de", "ComfoAirQ Party Timer beenden", "ComfoAirQ Innentemperatur"),
+        ("pl", "ComfoAirQ Anuluj tryb Boost", "ComfoAirQ Temperatura wewnętrzna"),
+    ],
 )
 async def test_translated_names_keep_registered_entity_ids(
     hass: HomeAssistant,
