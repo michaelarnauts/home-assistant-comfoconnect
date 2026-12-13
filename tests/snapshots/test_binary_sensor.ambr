@@ -85,7 +85,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_17',
+    'translation_key': 'alarm_flag',
     'unique_id': '00000000000000000000000000000000-17',
     'unit_of_measurement': None,
   })
@@ -136,7 +136,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_222',
+    'translation_key': 'comfocool_on_request',
     'unique_id': '00000000000000000000000000000000-222',
     'unit_of_measurement': None,
   })
@@ -336,7 +336,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_115',
+    'translation_key': 'exhaust_fan_enabled',
     'unique_id': '00000000000000000000000000000000-115',
     'unit_of_measurement': None,
   })
@@ -486,7 +486,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_116',
+    'translation_key': 'supply_fan_enabled',
     'unique_id': '00000000000000000000000000000000-116',
     'unit_of_measurement': None,
   })
@@ -536,7 +536,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_96',
+    'translation_key': 'valve_standby_and_safe',
     'unique_id': '00000000000000000000000000000000-96',
     'unit_of_measurement': None,
   })

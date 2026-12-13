@@ -661,7 +661,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_34',
+    'translation_key': 'bypass_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-34',
     'unit_of_measurement': None,
   })
@@ -711,7 +711,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_50',
+    'translation_key': 'bypass_active_timer',
     'unique_id': '00000000000000000000000000000000-50',
     'unit_of_measurement': None,
   })
@@ -761,7 +761,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_322',
+    'translation_key': 'bypass_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-322',
     'unit_of_measurement': None,
   })
@@ -811,7 +811,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_98',
+    'translation_key': 'bypass_preheater_valve_position_raw',
     'unique_id': '00000000000000000000000000000000-98',
     'unit_of_measurement': None,
   })
@@ -973,7 +973,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_69',
+    'translation_key': 'comfocool_value',
     'unique_id': '00000000000000000000000000000000-69',
     'unit_of_measurement': None,
   })
@@ -1193,7 +1193,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_257',
+    'translation_key': 'commissioning_wizard_step',
     'unique_id': '00000000000000000000000000000000-257',
     'unit_of_measurement': None,
   })
@@ -1468,7 +1468,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_38',
+    'translation_key': 'exhaust_fan_off_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-38',
     'unit_of_measurement': None,
   })
@@ -1518,7 +1518,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_326',
+    'translation_key': 'exhaust_fan_off_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-326',
     'unit_of_measurement': None,
   })
@@ -1677,7 +1677,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_305',
+    'translation_key': 'exhaust_pressure_sensor_p12_mass_flow',
     'unique_id': '00000000000000000000000000000000-305',
     'unit_of_measurement': None,
   })
@@ -1785,7 +1785,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_97',
+    'translation_key': 'extract_air_valve_position_raw',
     'unique_id': '00000000000000000000000000000000-97',
     'unit_of_measurement': None,
   })
@@ -1835,7 +1835,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_41',
+    'translation_key': 'hood_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-41',
     'unit_of_measurement': None,
   })
@@ -1885,7 +1885,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_57',
+    'translation_key': 'hood_active_timer',
     'unique_id': '00000000000000000000000000000000-57',
     'unit_of_measurement': None,
   })
@@ -1935,7 +1935,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_329',
+    'translation_key': 'hood_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-329',
     'unit_of_measurement': None,
   })
@@ -1985,7 +1985,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_345',
+    'translation_key': 'hood_running_timers',
     'unique_id': '00000000000000000000000000000000-345',
     'unit_of_measurement': None,
   })
@@ -2040,7 +2040,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_89',
+    'translation_key': 'hood_timer_remaining',
     'unique_id': '00000000000000000000000000000000-89',
     'unit_of_measurement': <UnitOfTime.SECONDS: 's'>,
   })
@@ -2093,7 +2093,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_73',
+    'translation_key': 'hood_value',
     'unique_id': '00000000000000000000000000000000-73',
     'unit_of_measurement': None,
   })
@@ -2256,7 +2256,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_40',
+    'translation_key': 'manual_mode_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-40',
     'unit_of_measurement': None,
   })
@@ -2306,7 +2306,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_328',
+    'translation_key': 'manual_mode_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-328',
     'unit_of_measurement': None,
   })
@@ -2356,7 +2356,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_344',
+    'translation_key': 'manual_mode_running_timers',
     'unique_id': '00000000000000000000000000000000-344',
     'unit_of_measurement': None,
   })
@@ -2411,7 +2411,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_88',
+    'translation_key': 'manual_mode_timer_remaining',
     'unique_id': '00000000000000000000000000000000-88',
     'unit_of_measurement': <UnitOfTime.SECONDS: 's'>,
   })
@@ -2464,7 +2464,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_72',
+    'translation_key': 'manual_mode_value',
     'unique_id': '00000000000000000000000000000000-72',
     'unit_of_measurement': None,
   })
@@ -2682,7 +2682,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_42',
+    'translation_key': 'postheater_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-42',
     'unit_of_measurement': None,
   })
@@ -2732,7 +2732,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_58',
+    'translation_key': 'postheater_active_timer',
     'unique_id': '00000000000000000000000000000000-58',
     'unit_of_measurement': None,
   })
@@ -2782,7 +2782,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_330',
+    'translation_key': 'postheater_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-330',
     'unit_of_measurement': None,
   })
@@ -2832,7 +2832,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_346',
+    'translation_key': 'postheater_running_timers',
     'unique_id': '00000000000000000000000000000000-346',
     'unit_of_measurement': None,
   })
@@ -2941,7 +2941,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_90',
+    'translation_key': 'postheater_timer_remaining',
     'unique_id': '00000000000000000000000000000000-90',
     'unit_of_measurement': <UnitOfTime.SECONDS: 's'>,
   })
@@ -2994,7 +2994,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_74',
+    'translation_key': 'postheater_value',
     'unique_id': '00000000000000000000000000000000-74',
     'unit_of_measurement': None,
   })
@@ -3220,7 +3220,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_289',
+    'translation_key': 'room_humidity_h10_50_when_no_room_sensor_is_present',
     'unique_id': '00000000000000000000000000000000-289',
     'unit_of_measurement': '%',
   })
@@ -3278,7 +3278,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_273',
+    'translation_key': 'room_temperature_t10',
     'unique_id': '00000000000000000000000000000000-273',
     'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
   })
@@ -3393,7 +3393,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_36',
+    'translation_key': 'standby_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-36',
     'unit_of_measurement': None,
   })
@@ -3443,7 +3443,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_52',
+    'translation_key': 'standby_active_timer',
     'unique_id': '00000000000000000000000000000000-52',
     'unit_of_measurement': None,
   })
@@ -3493,7 +3493,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_324',
+    'translation_key': 'standby_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-324',
     'unit_of_measurement': None,
   })
@@ -3543,7 +3543,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_340',
+    'translation_key': 'standby_running_timers',
     'unique_id': '00000000000000000000000000000000-340',
     'unit_of_measurement': None,
   })
@@ -3598,7 +3598,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_84',
+    'translation_key': 'standby_timer_remaining',
     'unique_id': '00000000000000000000000000000000-84',
     'unit_of_measurement': <UnitOfTime.SECONDS: 's'>,
   })
@@ -3651,7 +3651,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_68',
+    'translation_key': 'standby_value',
     'unique_id': '00000000000000000000000000000000-68',
     'unit_of_measurement': None,
   })
@@ -3813,7 +3813,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_39',
+    'translation_key': 'supply_fan_off_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-39',
     'unit_of_measurement': None,
   })
@@ -3863,7 +3863,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_327',
+    'translation_key': 'supply_fan_off_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-327',
     'unit_of_measurement': None,
   })
@@ -4022,7 +4022,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_306',
+    'translation_key': 'supply_pressure_sensor_p22_mass_flow',
     'unique_id': '00000000000000000000000000000000-306',
     'unit_of_measurement': None,
   })
@@ -4246,7 +4246,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_35',
+    'translation_key': 'temperature_profile_active_schedule_entry',
     'unique_id': '00000000000000000000000000000000-35',
     'unit_of_measurement': None,
   })
@@ -4296,7 +4296,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_51',
+    'translation_key': 'temperature_profile_active_timer',
     'unique_id': '00000000000000000000000000000000-51',
     'unit_of_measurement': None,
   })
@@ -4346,7 +4346,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_323',
+    'translation_key': 'temperature_profile_enabled_schedule_entries',
     'unique_id': '00000000000000000000000000000000-323',
     'unit_of_measurement': None,
   })
@@ -4396,7 +4396,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_339',
+    'translation_key': 'temperature_profile_running_timers',
     'unique_id': '00000000000000000000000000000000-339',
     'unit_of_measurement': None,
   })
@@ -4451,7 +4451,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_83',
+    'translation_key': 'temperature_profile_timer_remaining',
     'unique_id': '00000000000000000000000000000000-83',
     'unit_of_measurement': <UnitOfTime.SECONDS: 's'>,
   })
@@ -4504,7 +4504,7 @@
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'additional_pdo_256',
+    'translation_key': 'user_menu_level',
     'unique_id': '00000000000000000000000000000000-256',
     'unit_of_measurement': None,
   })

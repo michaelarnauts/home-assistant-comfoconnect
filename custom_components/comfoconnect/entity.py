@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
+import re
+
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 
 from . import DOMAIN, SIGNAL_COMFOCONNECT_AVAILABILITY, ComfoConnectBridge
+
+
+def sensor_translation_key_from_name(name: str) -> str:
+    """Create a stable translation key from a sensor's English name."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
 class ComfoConnectEntity(Entity):

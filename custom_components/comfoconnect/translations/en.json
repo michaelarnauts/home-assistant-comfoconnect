@@ -72,19 +72,19 @@
             "active_alarms": {
                 "name": "Active alarms"
             },
-            "additional_pdo_17": {
+            "alarm_flag": {
                 "name": "Alarm flag"
             },
-            "additional_pdo_96": {
+            "valve_standby_and_safe": {
                 "name": "Valve standby and safe"
             },
-            "additional_pdo_115": {
+            "exhaust_fan_enabled": {
                 "name": "Exhaust fan enabled"
             },
-            "additional_pdo_116": {
+            "supply_fan_enabled": {
                 "name": "Supply fan enabled"
             },
-            "additional_pdo_222": {
+            "comfocool_on_request": {
                 "name": "ComfoCool on request"
             }
         },
@@ -378,136 +378,136 @@
                     "overruling": "Overruling"
                 }
             },
-            "additional_pdo_97": {
+            "extract_air_valve_position_raw": {
                 "name": "Extract-air valve position (raw)"
             },
-            "additional_pdo_98": {
+            "bypass_preheater_valve_position_raw": {
                 "name": "Bypass/preheater valve position (raw)"
             },
-            "additional_pdo_256": {
+            "user_menu_level": {
                 "name": "User menu level"
             },
-            "additional_pdo_257": {
+            "commissioning_wizard_step": {
                 "name": "Commissioning wizard step"
             },
-            "additional_pdo_273": {
+            "room_temperature_t10": {
                 "name": "Room temperature (T10)"
             },
-            "additional_pdo_289": {
+            "room_humidity_h10_50_when_no_room_sensor_is_present": {
                 "name": "Room humidity (H10; 50 when no room sensor is present)"
             },
-            "additional_pdo_305": {
+            "exhaust_pressure_sensor_p12_mass_flow": {
                 "name": "Exhaust pressure sensor (P12) mass flow"
             },
-            "additional_pdo_306": {
+            "supply_pressure_sensor_p22_mass_flow": {
                 "name": "Supply pressure sensor (P22) mass flow"
             },
-            "additional_pdo_34": {
+            "bypass_active_schedule_entry": {
                 "name": "Bypass active schedule entry"
             },
-            "additional_pdo_35": {
+            "temperature_profile_active_schedule_entry": {
                 "name": "Temperature profile active schedule entry"
             },
-            "additional_pdo_36": {
+            "standby_active_schedule_entry": {
                 "name": "Standby active schedule entry"
             },
-            "additional_pdo_38": {
+            "exhaust_fan_off_active_schedule_entry": {
                 "name": "Exhaust fan off active schedule entry"
             },
-            "additional_pdo_39": {
+            "supply_fan_off_active_schedule_entry": {
                 "name": "Supply fan off active schedule entry"
             },
-            "additional_pdo_40": {
+            "manual_mode_active_schedule_entry": {
                 "name": "Manual mode active schedule entry"
             },
-            "additional_pdo_41": {
+            "hood_active_schedule_entry": {
                 "name": "Hood active schedule entry"
             },
-            "additional_pdo_42": {
+            "postheater_active_schedule_entry": {
                 "name": "Postheater active schedule entry"
             },
-            "additional_pdo_50": {
+            "bypass_active_timer": {
                 "name": "Bypass active timer"
             },
-            "additional_pdo_51": {
+            "temperature_profile_active_timer": {
                 "name": "Temperature profile active timer"
             },
-            "additional_pdo_52": {
+            "standby_active_timer": {
                 "name": "Standby active timer"
             },
-            "additional_pdo_57": {
+            "hood_active_timer": {
                 "name": "Hood active timer"
             },
-            "additional_pdo_58": {
+            "postheater_active_timer": {
                 "name": "Postheater active timer"
             },
-            "additional_pdo_68": {
+            "standby_value": {
                 "name": "Standby value"
             },
-            "additional_pdo_69": {
+            "comfocool_value": {
                 "name": "ComfoCool value"
             },
-            "additional_pdo_72": {
+            "manual_mode_value": {
                 "name": "Manual mode value"
             },
-            "additional_pdo_73": {
+            "hood_value": {
                 "name": "Hood value"
             },
-            "additional_pdo_74": {
+            "postheater_value": {
                 "name": "Postheater value"
             },
-            "additional_pdo_83": {
+            "temperature_profile_timer_remaining": {
                 "name": "Temperature profile timer remaining"
             },
-            "additional_pdo_84": {
+            "standby_timer_remaining": {
                 "name": "Standby timer remaining"
             },
-            "additional_pdo_88": {
+            "manual_mode_timer_remaining": {
                 "name": "Manual mode timer remaining"
             },
-            "additional_pdo_89": {
+            "hood_timer_remaining": {
                 "name": "Hood timer remaining"
             },
-            "additional_pdo_90": {
+            "postheater_timer_remaining": {
                 "name": "Postheater timer remaining"
             },
-            "additional_pdo_322": {
+            "bypass_enabled_schedule_entries": {
                 "name": "Bypass enabled schedule entries"
             },
-            "additional_pdo_323": {
+            "temperature_profile_enabled_schedule_entries": {
                 "name": "Temperature profile enabled schedule entries"
             },
-            "additional_pdo_324": {
+            "standby_enabled_schedule_entries": {
                 "name": "Standby enabled schedule entries"
             },
-            "additional_pdo_326": {
+            "exhaust_fan_off_enabled_schedule_entries": {
                 "name": "Exhaust fan off enabled schedule entries"
             },
-            "additional_pdo_327": {
+            "supply_fan_off_enabled_schedule_entries": {
                 "name": "Supply fan off enabled schedule entries"
             },
-            "additional_pdo_328": {
+            "manual_mode_enabled_schedule_entries": {
                 "name": "Manual mode enabled schedule entries"
             },
-            "additional_pdo_329": {
+            "hood_enabled_schedule_entries": {
                 "name": "Hood enabled schedule entries"
             },
-            "additional_pdo_330": {
+            "postheater_enabled_schedule_entries": {
                 "name": "Postheater enabled schedule entries"
             },
-            "additional_pdo_339": {
+            "temperature_profile_running_timers": {
                 "name": "Temperature profile running timers"
             },
-            "additional_pdo_340": {
+            "standby_running_timers": {
                 "name": "Standby running timers"
             },
-            "additional_pdo_344": {
+            "manual_mode_running_timers": {
                 "name": "Manual mode running timers"
             },
-            "additional_pdo_345": {
+            "hood_running_timers": {
                 "name": "Hood running timers"
             },
-            "additional_pdo_346": {
+            "postheater_running_timers": {
                 "name": "Postheater running timers"
             }
         }

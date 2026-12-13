@@ -15,6 +15,7 @@ from aiocomfoconnect.sensors import (
 )
 from custom_components.comfoconnect.binary_sensor import SENSOR_TYPES as BINARY_SENSOR_TYPES
 from custom_components.comfoconnect.const import DOMAIN
+from custom_components.comfoconnect.entity import sensor_translation_key_from_name
 from custom_components.comfoconnect.sensor import SENSOR_TYPES
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import STATE_UNKNOWN, Platform, UnitOfVolumeFlowRate
@@ -48,6 +49,8 @@ def test_additional_library_sensors_are_exposed_as_diagnostics() -> None:
     descriptions = {description.key: description for description in (*SENSOR_TYPES, *BINARY_SENSOR_TYPES)}
     assert {sensor.id for sensor in ADDITIONAL_SENSORS} <= descriptions.keys()
     assert all(descriptions[sensor.id].ccb_sensor is sensor for sensor in ADDITIONAL_SENSORS)
+    assert all(descriptions[sensor.id].name == sensor.name for sensor in ADDITIONAL_SENSORS)
+    assert all(descriptions[sensor.id].translation_key == sensor_translation_key_from_name(sensor.name) for sensor in ADDITIONAL_SENSORS)
     assert all(not descriptions[sensor.id].entity_registry_enabled_default for sensor in ADDITIONAL_SENSORS)
 
 

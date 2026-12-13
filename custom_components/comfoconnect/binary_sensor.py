@@ -34,7 +34,7 @@ from . import (
     ComfoConnectBridge,
     ComfoConnectConfigEntry,
 )
-from .entity import ComfoConnectEntity
+from .entity import ComfoConnectEntity, sensor_translation_key_from_name
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -95,7 +95,8 @@ SENSOR_TYPES = (
 SENSOR_TYPES += tuple(
     ComfoconnectBinarySensorEntityDescription(
         key=sensor.id,
-        translation_key=f"additional_pdo_{sensor.id}",
+        name=sensor.name,
+        translation_key=sensor_translation_key_from_name(sensor.name),
         device_class=BinarySensorDeviceClass.PROBLEM if sensor.id == SENSOR_ALARM_FLAG else None,
         ccb_sensor=sensor,
         entity_registry_enabled_default=False,

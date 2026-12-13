@@ -88,7 +88,7 @@ from . import (
     find_co2_sensors,
 )
 from .const import DOMAIN
-from .entity import ComfoConnectEntity
+from .entity import ComfoConnectEntity, sensor_translation_key_from_name
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -565,7 +565,8 @@ ADDITIONAL_SENSOR_DEVICE_CLASSES = {
 SENSOR_TYPES += tuple(
     ComfoconnectSensorEntityDescription(
         key=sensor.id,
-        translation_key=f"additional_pdo_{sensor.id}",
+        name=sensor.name,
+        translation_key=sensor_translation_key_from_name(sensor.name),
         native_unit_of_measurement=ADDITIONAL_SENSOR_UNITS.get(sensor.unit),
         device_class=ADDITIONAL_SENSOR_DEVICE_CLASSES.get(sensor.unit),
         state_class=SensorStateClass.MEASUREMENT if sensor.unit in ADDITIONAL_SENSOR_DEVICE_CLASSES else None,

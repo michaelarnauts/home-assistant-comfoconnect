@@ -72,19 +72,19 @@
             "active_alarms": {
                 "name": "Aktive Alarme"
             },
-            "additional_pdo_17": {
+            "alarm_flag": {
                 "name": "Alarmstatus"
             },
-            "additional_pdo_96": {
+            "valve_standby_and_safe": {
                 "name": "Ventile: Standby und sicher"
             },
-            "additional_pdo_115": {
+            "exhaust_fan_enabled": {
                 "name": "Abluftventilator freigegeben"
             },
-            "additional_pdo_116": {
+            "supply_fan_enabled": {
                 "name": "Zuluftventilator freigegeben"
             },
-            "additional_pdo_222": {
+            "comfocool_on_request": {
                 "name": "ComfoCool-Anforderung"
             }
         },
@@ -378,136 +378,136 @@
                     "overruling": "Übersteuert"
                 }
             },
-            "additional_pdo_97": {
+            "extract_air_valve_position_raw": {
                 "name": "Abluftventilposition (Rohwert)"
             },
-            "additional_pdo_98": {
+            "bypass_preheater_valve_position_raw": {
                 "name": "Bypass-/Vorheizregisterventilposition (Rohwert)"
             },
-            "additional_pdo_256": {
+            "user_menu_level": {
                 "name": "Men?ebene"
             },
-            "additional_pdo_257": {
+            "commissioning_wizard_step": {
                 "name": "Schritt des Inbetriebnahme-Assistenten"
             },
-            "additional_pdo_273": {
+            "room_temperature_t10": {
                 "name": "Raumtemperatur (T10)"
             },
-            "additional_pdo_289": {
+            "room_humidity_h10_50_when_no_room_sensor_is_present": {
                 "name": "Raumfeuchte (H10; 50 ohne Raumsensor)"
             },
-            "additional_pdo_305": {
+            "exhaust_pressure_sensor_p12_mass_flow": {
                 "name": "Massestrom Abluftsensor (P12)"
             },
-            "additional_pdo_306": {
+            "supply_pressure_sensor_p22_mass_flow": {
                 "name": "Massestrom Zuluftsensor (P22)"
             },
-            "additional_pdo_34": {
+            "bypass_active_schedule_entry": {
                 "name": "Aktiver Bypass-Zeitplaneintrag"
             },
-            "additional_pdo_35": {
+            "temperature_profile_active_schedule_entry": {
                 "name": "Aktiver Temperaturprofil-Zeitplaneintrag"
             },
-            "additional_pdo_36": {
+            "standby_active_schedule_entry": {
                 "name": "Aktiver Standby-Zeitplaneintrag"
             },
-            "additional_pdo_38": {
+            "exhaust_fan_off_active_schedule_entry": {
                 "name": "Aktiver Zeitplaneintrag Abluftventilator aus"
             },
-            "additional_pdo_39": {
+            "supply_fan_off_active_schedule_entry": {
                 "name": "Aktiver Zeitplaneintrag Zuluftventilator aus"
             },
-            "additional_pdo_40": {
+            "manual_mode_active_schedule_entry": {
                 "name": "Aktiver Zeitplaneintrag manueller Modus"
             },
-            "additional_pdo_41": {
+            "hood_active_schedule_entry": {
                 "name": "Aktiver Zeitplaneintrag Dunstabzugshaube"
             },
-            "additional_pdo_42": {
+            "postheater_active_schedule_entry": {
                 "name": "Aktiver Zeitplaneintrag Nachheizregister"
             },
-            "additional_pdo_50": {
+            "bypass_active_timer": {
                 "name": "Aktiver Bypass-Timer"
             },
-            "additional_pdo_51": {
+            "temperature_profile_active_timer": {
                 "name": "Aktiver Temperaturprofil-Timer"
             },
-            "additional_pdo_52": {
+            "standby_active_timer": {
                 "name": "Aktiver Standby-Timer"
             },
-            "additional_pdo_57": {
+            "hood_active_timer": {
                 "name": "Aktiver Dunstabzugshauben-Timer"
             },
-            "additional_pdo_58": {
+            "postheater_active_timer": {
                 "name": "Aktiver Nachheizregister-Timer"
             },
-            "additional_pdo_68": {
+            "standby_value": {
                 "name": "Standby-Wert"
             },
-            "additional_pdo_69": {
+            "comfocool_value": {
                 "name": "ComfoCool-Wert"
             },
-            "additional_pdo_72": {
+            "manual_mode_value": {
                 "name": "Wert manueller Modus"
             },
-            "additional_pdo_73": {
+            "hood_value": {
                 "name": "Wert Dunstabzugshaube"
             },
-            "additional_pdo_74": {
+            "postheater_value": {
                 "name": "Wert Nachheizregister"
             },
-            "additional_pdo_83": {
+            "temperature_profile_timer_remaining": {
                 "name": "Restlaufzeit Temperaturprofil-Timer"
             },
-            "additional_pdo_84": {
+            "standby_timer_remaining": {
                 "name": "Restlaufzeit Standby-Timer"
             },
-            "additional_pdo_88": {
+            "manual_mode_timer_remaining": {
                 "name": "Restlaufzeit Timer manueller Modus"
             },
-            "additional_pdo_89": {
+            "hood_timer_remaining": {
                 "name": "Restlaufzeit Dunstabzugshauben-Timer"
             },
-            "additional_pdo_90": {
+            "postheater_timer_remaining": {
                 "name": "Restlaufzeit Nachheizregister-Timer"
             },
-            "additional_pdo_322": {
+            "bypass_enabled_schedule_entries": {
                 "name": "Aktivierte Bypass-Zeitplaneintr?ge"
             },
-            "additional_pdo_323": {
+            "temperature_profile_enabled_schedule_entries": {
                 "name": "Aktivierte Temperaturprofil-Zeitplaneintr?ge"
             },
-            "additional_pdo_324": {
+            "standby_enabled_schedule_entries": {
                 "name": "Aktivierte Standby-Zeitplaneintr?ge"
             },
-            "additional_pdo_326": {
+            "exhaust_fan_off_enabled_schedule_entries": {
                 "name": "Aktivierte Zeitplaneintr?ge Abluftventilator aus"
             },
-            "additional_pdo_327": {
+            "supply_fan_off_enabled_schedule_entries": {
                 "name": "Aktivierte Zeitplaneintr?ge Zuluftventilator aus"
             },
-            "additional_pdo_328": {
+            "manual_mode_enabled_schedule_entries": {
                 "name": "Aktivierte Zeitplaneintr?ge manueller Modus"
             },
-            "additional_pdo_329": {
+            "hood_enabled_schedule_entries": {
                 "name": "Aktivierte Zeitplaneintr?ge Dunstabzugshaube"
             },
-            "additional_pdo_330": {
+            "postheater_enabled_schedule_entries": {
                 "name": "Aktivierte Zeitplaneintr?ge Nachheizregister"
             },
-            "additional_pdo_339": {
+            "temperature_profile_running_timers": {
                 "name": "Laufende Temperaturprofil-Timer"
             },
-            "additional_pdo_340": {
+            "standby_running_timers": {
                 "name": "Laufende Standby-Timer"
             },
-            "additional_pdo_344": {
+            "manual_mode_running_timers": {
                 "name": "Laufende Timer manueller Modus"
             },
-            "additional_pdo_345": {
+            "hood_running_timers": {
                 "name": "Laufende Dunstabzugshauben-Timer"
             },
-            "additional_pdo_346": {
+            "postheater_running_timers": {
                 "name": "Laufende Nachheizregister-Timer"
             }
         }

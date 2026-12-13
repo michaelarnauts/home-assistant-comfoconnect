@@ -72,19 +72,19 @@
             "active_alarms": {
                 "name": "Huidige fouten"
             },
-            "additional_pdo_17": {
+            "alarm_flag": {
                 "name": "Alarmstatus"
             },
-            "additional_pdo_96": {
+            "valve_standby_and_safe": {
                 "name": "Kleppen: stand-by en veilig"
             },
-            "additional_pdo_115": {
+            "exhaust_fan_enabled": {
                 "name": "Afvoerventilator ingeschakeld"
             },
-            "additional_pdo_116": {
+            "supply_fan_enabled": {
                 "name": "Toevoerventilator ingeschakeld"
             },
-            "additional_pdo_222": {
+            "comfocool_on_request": {
                 "name": "ComfoCool-aanvraag"
             }
         },
@@ -378,136 +378,136 @@
                     "overruling": "Heeft voorrang"
                 }
             },
-            "additional_pdo_97": {
+            "extract_air_valve_position_raw": {
                 "name": "Positie afvoerluchtklep (ruwe waarde)"
             },
-            "additional_pdo_98": {
+            "bypass_preheater_valve_position_raw": {
                 "name": "Positie bypass-/voorverwarmerklep (ruwe waarde)"
             },
-            "additional_pdo_256": {
+            "user_menu_level": {
                 "name": "Menuniveau"
             },
-            "additional_pdo_257": {
+            "commissioning_wizard_step": {
                 "name": "Stap van de inbedrijfstellingswizard"
             },
-            "additional_pdo_273": {
+            "room_temperature_t10": {
                 "name": "Kamertemperatuur (T10)"
             },
-            "additional_pdo_289": {
+            "room_humidity_h10_50_when_no_room_sensor_is_present": {
                 "name": "Kamervochtigheid (H10; 50 zonder kamersensor)"
             },
-            "additional_pdo_305": {
+            "exhaust_pressure_sensor_p12_mass_flow": {
                 "name": "Massastroom afvoersensor (P12)"
             },
-            "additional_pdo_306": {
+            "supply_pressure_sensor_p22_mass_flow": {
                 "name": "Massastroom toevoersensor (P22)"
             },
-            "additional_pdo_34": {
+            "bypass_active_schedule_entry": {
                 "name": "Actieve bypass-schema-invoer"
             },
-            "additional_pdo_35": {
+            "temperature_profile_active_schedule_entry": {
                 "name": "Actieve temperatuurprofiel-schema-invoer"
             },
-            "additional_pdo_36": {
+            "standby_active_schedule_entry": {
                 "name": "Actieve stand-by-schema-invoer"
             },
-            "additional_pdo_38": {
+            "exhaust_fan_off_active_schedule_entry": {
                 "name": "Actieve schema-invoer afvoerventilator uit"
             },
-            "additional_pdo_39": {
+            "supply_fan_off_active_schedule_entry": {
                 "name": "Actieve schema-invoer toevoerventilator uit"
             },
-            "additional_pdo_40": {
+            "manual_mode_active_schedule_entry": {
                 "name": "Actieve schema-invoer handmatige modus"
             },
-            "additional_pdo_41": {
+            "hood_active_schedule_entry": {
                 "name": "Actieve schema-invoer afzuigkap"
             },
-            "additional_pdo_42": {
+            "postheater_active_schedule_entry": {
                 "name": "Actieve schema-invoer naverwarmer"
             },
-            "additional_pdo_50": {
+            "bypass_active_timer": {
                 "name": "Actieve bypass-timer"
             },
-            "additional_pdo_51": {
+            "temperature_profile_active_timer": {
                 "name": "Actieve temperatuurprofiel-timer"
             },
-            "additional_pdo_52": {
+            "standby_active_timer": {
                 "name": "Actieve stand-by-timer"
             },
-            "additional_pdo_57": {
+            "hood_active_timer": {
                 "name": "Actieve afzuigkap-timer"
             },
-            "additional_pdo_58": {
+            "postheater_active_timer": {
                 "name": "Actieve naverwarmer-timer"
             },
-            "additional_pdo_68": {
+            "standby_value": {
                 "name": "Stand-bywaarde"
             },
-            "additional_pdo_69": {
+            "comfocool_value": {
                 "name": "ComfoCool-waarde"
             },
-            "additional_pdo_72": {
+            "manual_mode_value": {
                 "name": "Waarde handmatige modus"
             },
-            "additional_pdo_73": {
+            "hood_value": {
                 "name": "Waarde afzuigkap"
             },
-            "additional_pdo_74": {
+            "postheater_value": {
                 "name": "Waarde naverwarmer"
             },
-            "additional_pdo_83": {
+            "temperature_profile_timer_remaining": {
                 "name": "Resterende looptijd temperatuurprofiel-timer"
             },
-            "additional_pdo_84": {
+            "standby_timer_remaining": {
                 "name": "Resterende looptijd stand-by-timer"
             },
-            "additional_pdo_88": {
+            "manual_mode_timer_remaining": {
                 "name": "Resterende looptijd timer handmatige modus"
             },
-            "additional_pdo_89": {
+            "hood_timer_remaining": {
                 "name": "Resterende looptijd afzuigkap-timer"
             },
-            "additional_pdo_90": {
+            "postheater_timer_remaining": {
                 "name": "Resterende looptijd naverwarmer-timer"
             },
-            "additional_pdo_322": {
+            "bypass_enabled_schedule_entries": {
                 "name": "Ingeschakelde bypass-schema-items"
             },
-            "additional_pdo_323": {
+            "temperature_profile_enabled_schedule_entries": {
                 "name": "Ingeschakelde temperatuurprofiel-schema-items"
             },
-            "additional_pdo_324": {
+            "standby_enabled_schedule_entries": {
                 "name": "Ingeschakelde stand-by-schema-items"
             },
-            "additional_pdo_326": {
+            "exhaust_fan_off_enabled_schedule_entries": {
                 "name": "Ingeschakelde schema-items afvoerventilator uit"
             },
-            "additional_pdo_327": {
+            "supply_fan_off_enabled_schedule_entries": {
                 "name": "Ingeschakelde schema-items toevoerventilator uit"
             },
-            "additional_pdo_328": {
+            "manual_mode_enabled_schedule_entries": {
                 "name": "Ingeschakelde schema-items handmatige modus"
             },
-            "additional_pdo_329": {
+            "hood_enabled_schedule_entries": {
                 "name": "Ingeschakelde schema-items afzuigkap"
             },
-            "additional_pdo_330": {
+            "postheater_enabled_schedule_entries": {
                 "name": "Ingeschakelde schema-items naverwarmer"
             },
-            "additional_pdo_339": {
+            "temperature_profile_running_timers": {
                 "name": "Lopende temperatuurprofiel-timers"
             },
-            "additional_pdo_340": {
+            "standby_running_timers": {
                 "name": "Lopende stand-by-timers"
             },
-            "additional_pdo_344": {
+            "manual_mode_running_timers": {
                 "name": "Lopende timers handmatige modus"
             },
-            "additional_pdo_345": {
+            "hood_running_timers": {
                 "name": "Lopende afzuigkap-timers"
             },
-            "additional_pdo_346": {
+            "postheater_running_timers": {
                 "name": "Lopende naverwarmer-timers"
             }
         }
