@@ -71,6 +71,21 @@
             },
             "active_alarms": {
                 "name": "Active alarms"
+            },
+            "additional_pdo_17": {
+                "name": "Alarm flag"
+            },
+            "additional_pdo_96": {
+                "name": "Valve standby and safe"
+            },
+            "additional_pdo_115": {
+                "name": "Exhaust fan enabled"
+            },
+            "additional_pdo_116": {
+                "name": "Supply fan enabled"
+            },
+            "additional_pdo_222": {
+                "name": "ComfoCool on request"
             }
         },
         "button": {
@@ -362,6 +377,138 @@
                     "active": "Active",
                     "overruling": "Overruling"
                 }
+            },
+            "additional_pdo_97": {
+                "name": "Extract-air valve position (raw)"
+            },
+            "additional_pdo_98": {
+                "name": "Bypass/preheater valve position (raw)"
+            },
+            "additional_pdo_256": {
+                "name": "User menu level"
+            },
+            "additional_pdo_257": {
+                "name": "Commissioning wizard step"
+            },
+            "additional_pdo_273": {
+                "name": "Room temperature (T10)"
+            },
+            "additional_pdo_289": {
+                "name": "Room humidity (H10; 50 when no room sensor is present)"
+            },
+            "additional_pdo_305": {
+                "name": "Exhaust pressure sensor (P12) mass flow"
+            },
+            "additional_pdo_306": {
+                "name": "Supply pressure sensor (P22) mass flow"
+            },
+            "additional_pdo_34": {
+                "name": "Bypass active schedule entry"
+            },
+            "additional_pdo_35": {
+                "name": "Temperature profile active schedule entry"
+            },
+            "additional_pdo_36": {
+                "name": "Standby active schedule entry"
+            },
+            "additional_pdo_38": {
+                "name": "Exhaust fan off active schedule entry"
+            },
+            "additional_pdo_39": {
+                "name": "Supply fan off active schedule entry"
+            },
+            "additional_pdo_40": {
+                "name": "Manual mode active schedule entry"
+            },
+            "additional_pdo_41": {
+                "name": "Hood active schedule entry"
+            },
+            "additional_pdo_42": {
+                "name": "Postheater active schedule entry"
+            },
+            "additional_pdo_50": {
+                "name": "Bypass active timer"
+            },
+            "additional_pdo_51": {
+                "name": "Temperature profile active timer"
+            },
+            "additional_pdo_52": {
+                "name": "Standby active timer"
+            },
+            "additional_pdo_57": {
+                "name": "Hood active timer"
+            },
+            "additional_pdo_58": {
+                "name": "Postheater active timer"
+            },
+            "additional_pdo_68": {
+                "name": "Standby value"
+            },
+            "additional_pdo_69": {
+                "name": "ComfoCool value"
+            },
+            "additional_pdo_72": {
+                "name": "Manual mode value"
+            },
+            "additional_pdo_73": {
+                "name": "Hood value"
+            },
+            "additional_pdo_74": {
+                "name": "Postheater value"
+            },
+            "additional_pdo_83": {
+                "name": "Temperature profile timer remaining"
+            },
+            "additional_pdo_84": {
+                "name": "Standby timer remaining"
+            },
+            "additional_pdo_88": {
+                "name": "Manual mode timer remaining"
+            },
+            "additional_pdo_89": {
+                "name": "Hood timer remaining"
+            },
+            "additional_pdo_90": {
+                "name": "Postheater timer remaining"
+            },
+            "additional_pdo_322": {
+                "name": "Bypass enabled schedule entries"
+            },
+            "additional_pdo_323": {
+                "name": "Temperature profile enabled schedule entries"
+            },
+            "additional_pdo_324": {
+                "name": "Standby enabled schedule entries"
+            },
+            "additional_pdo_326": {
+                "name": "Exhaust fan off enabled schedule entries"
+            },
+            "additional_pdo_327": {
+                "name": "Supply fan off enabled schedule entries"
+            },
+            "additional_pdo_328": {
+                "name": "Manual mode enabled schedule entries"
+            },
+            "additional_pdo_329": {
+                "name": "Hood enabled schedule entries"
+            },
+            "additional_pdo_330": {
+                "name": "Postheater enabled schedule entries"
+            },
+            "additional_pdo_339": {
+                "name": "Temperature profile running timers"
+            },
+            "additional_pdo_340": {
+                "name": "Standby running timers"
+            },
+            "additional_pdo_344": {
+                "name": "Manual mode running timers"
+            },
+            "additional_pdo_345": {
+                "name": "Hood running timers"
+            },
+            "additional_pdo_346": {
+                "name": "Postheater running timers"
             }
         }
     },

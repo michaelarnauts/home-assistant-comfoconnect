@@ -71,6 +71,21 @@
             },
             "active_alarms": {
                 "name": "Huidige fouten"
+            },
+            "additional_pdo_17": {
+                "name": "Alarmstatus"
+            },
+            "additional_pdo_96": {
+                "name": "Kleppen: stand-by en veilig"
+            },
+            "additional_pdo_115": {
+                "name": "Afvoerventilator ingeschakeld"
+            },
+            "additional_pdo_116": {
+                "name": "Toevoerventilator ingeschakeld"
+            },
+            "additional_pdo_222": {
+                "name": "ComfoCool-aanvraag"
             }
         },
         "button": {
@@ -362,6 +377,138 @@
                     "active": "Actief",
                     "overruling": "Heeft voorrang"
                 }
+            },
+            "additional_pdo_97": {
+                "name": "Positie afvoerluchtklep (ruwe waarde)"
+            },
+            "additional_pdo_98": {
+                "name": "Positie bypass-/voorverwarmerklep (ruwe waarde)"
+            },
+            "additional_pdo_256": {
+                "name": "Menuniveau"
+            },
+            "additional_pdo_257": {
+                "name": "Stap van de inbedrijfstellingswizard"
+            },
+            "additional_pdo_273": {
+                "name": "Kamertemperatuur (T10)"
+            },
+            "additional_pdo_289": {
+                "name": "Kamervochtigheid (H10; 50 zonder kamersensor)"
+            },
+            "additional_pdo_305": {
+                "name": "Massastroom afvoersensor (P12)"
+            },
+            "additional_pdo_306": {
+                "name": "Massastroom toevoersensor (P22)"
+            },
+            "additional_pdo_34": {
+                "name": "Actieve bypass-schema-invoer"
+            },
+            "additional_pdo_35": {
+                "name": "Actieve temperatuurprofiel-schema-invoer"
+            },
+            "additional_pdo_36": {
+                "name": "Actieve stand-by-schema-invoer"
+            },
+            "additional_pdo_38": {
+                "name": "Actieve schema-invoer afvoerventilator uit"
+            },
+            "additional_pdo_39": {
+                "name": "Actieve schema-invoer toevoerventilator uit"
+            },
+            "additional_pdo_40": {
+                "name": "Actieve schema-invoer handmatige modus"
+            },
+            "additional_pdo_41": {
+                "name": "Actieve schema-invoer afzuigkap"
+            },
+            "additional_pdo_42": {
+                "name": "Actieve schema-invoer naverwarmer"
+            },
+            "additional_pdo_50": {
+                "name": "Actieve bypass-timer"
+            },
+            "additional_pdo_51": {
+                "name": "Actieve temperatuurprofiel-timer"
+            },
+            "additional_pdo_52": {
+                "name": "Actieve stand-by-timer"
+            },
+            "additional_pdo_57": {
+                "name": "Actieve afzuigkap-timer"
+            },
+            "additional_pdo_58": {
+                "name": "Actieve naverwarmer-timer"
+            },
+            "additional_pdo_68": {
+                "name": "Stand-bywaarde"
+            },
+            "additional_pdo_69": {
+                "name": "ComfoCool-waarde"
+            },
+            "additional_pdo_72": {
+                "name": "Waarde handmatige modus"
+            },
+            "additional_pdo_73": {
+                "name": "Waarde afzuigkap"
+            },
+            "additional_pdo_74": {
+                "name": "Waarde naverwarmer"
+            },
+            "additional_pdo_83": {
+                "name": "Resterende looptijd temperatuurprofiel-timer"
+            },
+            "additional_pdo_84": {
+                "name": "Resterende looptijd stand-by-timer"
+            },
+            "additional_pdo_88": {
+                "name": "Resterende looptijd timer handmatige modus"
+            },
+            "additional_pdo_89": {
+                "name": "Resterende looptijd afzuigkap-timer"
+            },
+            "additional_pdo_90": {
+                "name": "Resterende looptijd naverwarmer-timer"
+            },
+            "additional_pdo_322": {
+                "name": "Ingeschakelde bypass-schema-items"
+            },
+            "additional_pdo_323": {
+                "name": "Ingeschakelde temperatuurprofiel-schema-items"
+            },
+            "additional_pdo_324": {
+                "name": "Ingeschakelde stand-by-schema-items"
+            },
+            "additional_pdo_326": {
+                "name": "Ingeschakelde schema-items afvoerventilator uit"
+            },
+            "additional_pdo_327": {
+                "name": "Ingeschakelde schema-items toevoerventilator uit"
+            },
+            "additional_pdo_328": {
+                "name": "Ingeschakelde schema-items handmatige modus"
+            },
+            "additional_pdo_329": {
+                "name": "Ingeschakelde schema-items afzuigkap"
+            },
+            "additional_pdo_330": {
+                "name": "Ingeschakelde schema-items naverwarmer"
+            },
+            "additional_pdo_339": {
+                "name": "Lopende temperatuurprofiel-timers"
+            },
+            "additional_pdo_340": {
+                "name": "Lopende stand-by-timers"
+            },
+            "additional_pdo_344": {
+                "name": "Lopende timers handmatige modus"
+            },
+            "additional_pdo_345": {
+                "name": "Lopende afzuigkap-timers"
+            },
+            "additional_pdo_346": {
+                "name": "Lopende naverwarmer-timers"
             }
         }
     },

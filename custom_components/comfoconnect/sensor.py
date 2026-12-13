@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from aiocomfoconnect.sensors import (
+    ADDITIONAL_SENSORS,
     SENSOR_AIRFLOW_CONSTRAINTS,
     SENSOR_ANALOG_INPUT_1,
     SENSOR_ANALOG_INPUT_2,
@@ -548,6 +549,32 @@ SENSOR_TYPES = (
         # An enum sensor only accepts its options, so an unknown state is shown as unknown.
         mapping=COMFORT_CONTROL_STATE.get,
     ),
+)
+
+ADDITIONAL_SENSOR_UNITS = {
+    "°C": UnitOfTemperature.CELSIUS,
+    "%": PERCENTAGE,
+    "s": UnitOfTime.SECONDS,
+}
+ADDITIONAL_SENSOR_DEVICE_CLASSES = {
+    "°C": SensorDeviceClass.TEMPERATURE,
+    "%": SensorDeviceClass.HUMIDITY,
+    "s": SensorDeviceClass.DURATION,
+}
+
+SENSOR_TYPES += tuple(
+    ComfoconnectSensorEntityDescription(
+        key=sensor.id,
+        translation_key=f"additional_pdo_{sensor.id}",
+        native_unit_of_measurement=ADDITIONAL_SENSOR_UNITS.get(sensor.unit),
+        device_class=ADDITIONAL_SENSOR_DEVICE_CLASSES.get(sensor.unit),
+        state_class=SensorStateClass.MEASUREMENT if sensor.unit in ADDITIONAL_SENSOR_DEVICE_CLASSES else None,
+        ccb_sensor=sensor,
+        entity_registry_enabled_default=False,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
+    for sensor in ADDITIONAL_SENSORS
+    if sensor.value_fn is not bool
 )
 
 
