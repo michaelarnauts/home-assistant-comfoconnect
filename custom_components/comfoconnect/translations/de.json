@@ -385,7 +385,7 @@
                 "name": "Bypass-/Vorheizregisterventilposition (Rohwert)"
             },
             "user_menu_level": {
-                "name": "Men?ebene"
+                "name": "Menüebene"
             },
             "commissioning_wizard_step": {
                 "name": "Schritt des Inbetriebnahme-Assistenten"
@@ -472,28 +472,28 @@
                 "name": "Restlaufzeit Nachheizregister-Timer"
             },
             "bypass_enabled_schedule_entries": {
-                "name": "Aktivierte Bypass-Zeitplaneintr?ge"
+                "name": "Aktivierte Bypass-Zeitplaneinträge"
             },
             "temperature_profile_enabled_schedule_entries": {
-                "name": "Aktivierte Temperaturprofil-Zeitplaneintr?ge"
+                "name": "Aktivierte Temperaturprofil-Zeitplaneinträge"
             },
             "standby_enabled_schedule_entries": {
-                "name": "Aktivierte Standby-Zeitplaneintr?ge"
+                "name": "Aktivierte Standby-Zeitplaneinträge"
             },
             "exhaust_fan_off_enabled_schedule_entries": {
-                "name": "Aktivierte Zeitplaneintr?ge Abluftventilator aus"
+                "name": "Aktivierte Zeitplaneinträge Abluftventilator aus"
             },
             "supply_fan_off_enabled_schedule_entries": {
-                "name": "Aktivierte Zeitplaneintr?ge Zuluftventilator aus"
+                "name": "Aktivierte Zeitplaneinträge Zuluftventilator aus"
             },
             "manual_mode_enabled_schedule_entries": {
-                "name": "Aktivierte Zeitplaneintr?ge manueller Modus"
+                "name": "Aktivierte Zeitplaneinträge manueller Modus"
             },
             "hood_enabled_schedule_entries": {
-                "name": "Aktivierte Zeitplaneintr?ge Dunstabzugshaube"
+                "name": "Aktivierte Zeitplaneinträge Dunstabzugshaube"
             },
             "postheater_enabled_schedule_entries": {
-                "name": "Aktivierte Zeitplaneintr?ge Nachheizregister"
+                "name": "Aktivierte Zeitplaneinträge Nachheizregister"
             },
             "temperature_profile_running_timers": {
                 "name": "Laufende Temperaturprofil-Timer"

@@ -55,7 +55,10 @@ def test_german_translation_names_keep_umlauts() -> None:
     assert translations["binary_sensor"]["cooling_season_active"]["name"] == "Kühlperiode aktiv"
     assert translations["number"]["rmot_cooling"]["name"] == "Kühlgrenzwert RMOT"
     assert all(
-        "\ufffd" not in item["name"] for platform in translations.values() for item in platform.values() if isinstance(item, dict) and "name" in item
+        "?" not in item["name"] and "\ufffd" not in item["name"]
+        for platform in translations.values()
+        for item in platform.values()
+        if isinstance(item, dict) and "name" in item
     )
 
 
