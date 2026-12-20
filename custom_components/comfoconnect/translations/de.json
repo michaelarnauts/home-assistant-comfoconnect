@@ -495,6 +495,13 @@
             "postheater_enabled_schedule_entries": {
                 "name": "Aktivierte Zeitplaneinträge Nachheizregister"
             },
+            "weekly_schedule_preset": {"name": "Wochenplan Lüftungsstufe"},
+            "weekly_schedule_bypass": {"name": "Wochenplan Bypass"},
+            "weekly_schedule_temperature_profile": {"name": "Wochenplan Temperaturprofil"},
+            "weekly_schedule_comfocool": {"name": "Wochenplan ComfoCool"},
+            "weekly_schedule_supply_only": {"name": "Wochenplan Nur Zuluft"},
+            "weekly_schedule_exhaust_only": {"name": "Wochenplan Nur Abluft"},
+            "weekly_schedule_manual_mode": {"name": "Wochenplan Manueller Modus"},
             "temperature_profile_running_timers": {
                 "name": "Laufende Temperaturprofil-Timer"
             },

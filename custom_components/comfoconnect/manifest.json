@@ -5,9 +5,9 @@
   "dependencies": ["network"],
   "documentation": "https://www.home-assistant.io/integrations/comfoconnect",
   "integration_type": "hub",
-  "requirements": ["aiocomfoconnect @ git+https://github.com/stixif/aiocomfoconnect.git@test"],
+  "requirements": ["aiocomfoconnect @ git+https://github.com/stixif/aiocomfoconnect.git@335837fc23ab8bd8b44f9e9ce45763746fc87624"],
   "codeowners": ["@michaelarnauts"],
   "iot_class": "local_push",
   "loggers": ["aiocomfoconnect"],
-  "version": "0.7.1-test.4"
+  "version": "0.7.1-test.5"
 }

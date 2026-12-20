@@ -3,9 +3,21 @@
 from __future__ import annotations
 
 import logging
+import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import timedelta
+
+from aiocomfoconnect.const import (
+    SCHEDULE_BYPASS,
+    SCHEDULE_COMFOCOOL,
+    SCHEDULE_EXHAUST_ONLY,
+    SCHEDULE_MANUAL_MODE,
+    SCHEDULE_PRESET,
+    SCHEDULE_SUPPLY_ONLY,
+    SCHEDULE_TEMPERATURE_PROFILE,
+)
+from aiocomfoconnect.exceptions import AioComfoConnectError
 
 from aiocomfoconnect.sensors import (
     ADDITIONAL_SENSORS,
@@ -96,6 +108,17 @@ _LOGGER = logging.getLogger(__name__)
 PARALLEL_UPDATES = 0
 
 MIN_TIME_BETWEEN_UPDATES = timedelta(seconds=10)
+WEEK_SCHEDULE_UPDATE_INTERVAL = timedelta(minutes=5)
+
+WEEK_SCHEDULES = {
+    "preset": SCHEDULE_PRESET,
+    "bypass": SCHEDULE_BYPASS,
+    "temperature_profile": SCHEDULE_TEMPERATURE_PROFILE,
+    "comfocool": SCHEDULE_COMFOCOOL,
+    "supply_only": SCHEDULE_SUPPLY_ONLY,
+    "exhaust_only": SCHEDULE_EXHAUST_ONLY,
+    "manual_mode": SCHEDULE_MANUAL_MODE,
+}
 
 
 COMFORT_CONTROL_STATE = {
@@ -599,8 +622,50 @@ async def async_setup_entry(
         for node_id, sensor_id in find_co2_sensors(ccb)
         if node_id in ccb.node_devices
     ]
+    sensors += [ComfoConnectWeeklyScheduleSensor(ccb, key, subunit) for key, subunit in WEEK_SCHEDULES.items()]
 
     async_add_entities(sensors)
+
+
+class ComfoConnectWeeklyScheduleSensor(ComfoConnectEntity, SensorEntity):
+    """Expose one ComfoAir Q weekly schedule as sensor attributes."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_entity_registry_enabled_default = False
+    _attr_should_poll = True
+
+    def __init__(self, ccb: ComfoConnectBridge, key: str, subunit: int) -> None:
+        """Initialize a schedule sensor for one schedule subunit."""
+        super().__init__(ccb)
+        self._subunit = subunit
+        self._attr_translation_key = f"weekly_schedule_{key}"
+        self._attr_unique_id = f"{ccb.uuid}-weekly_schedule_{key}"
+        self._attr_native_value: int | None = None
+        self._attr_extra_state_attributes: dict[str, object] = {}
+        self._schedule_available = True
+        self._last_schedule_update = 0.0
+
+    @property
+    def available(self) -> bool:
+        """Return whether the bridge and latest schedule read are available."""
+        return self._ccb.is_available and self._schedule_available
+
+    async def async_update(self) -> None:
+        """Read all ten entries of this weekly schedule."""
+        now = time.monotonic()
+        if now - self._last_schedule_update < WEEK_SCHEDULE_UPDATE_INTERVAL.total_seconds():
+            return
+        self._last_schedule_update = now
+        try:
+            entries = await self._ccb.get_week_schedule(self._subunit)
+        except AioComfoConnectError as err:
+            self._schedule_available = False
+            _LOGGER.debug("Could not read weekly schedule subunit %s: %s", self._subunit, err)
+            return
+
+        self._schedule_available = True
+        self._attr_native_value = sum(entry.enabled for entry in entries)
+        self._attr_extra_state_attributes = {"entries": [asdict(entry) for entry in entries]}
 
 
 class ComfoConnectSensor(ComfoConnectEntity, SensorEntity):

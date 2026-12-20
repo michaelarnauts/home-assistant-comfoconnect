@@ -495,6 +495,13 @@
             "postheater_enabled_schedule_entries": {
                 "name": "Ingeschakelde schema-items naverwarmer"
             },
+            "weekly_schedule_preset": {"name": "Weekplanning ventilatiestand"},
+            "weekly_schedule_bypass": {"name": "Weekplanning bypass"},
+            "weekly_schedule_temperature_profile": {"name": "Weekplanning temperatuurprofiel"},
+            "weekly_schedule_comfocool": {"name": "Weekplanning ComfoCool"},
+            "weekly_schedule_supply_only": {"name": "Weekplanning alleen toevoer"},
+            "weekly_schedule_exhaust_only": {"name": "Weekplanning alleen afvoer"},
+            "weekly_schedule_manual_mode": {"name": "Weekplanning handmatige modus"},
             "temperature_profile_running_timers": {
                 "name": "Lopende temperatuurprofiel-timers"
             },
