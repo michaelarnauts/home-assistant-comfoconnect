@@ -134,6 +134,8 @@ WEEK_SCHEDULE_DAYS = {
     10: {"de": "Kein Tag", "en": "No day", "nl": "Geen dag"},
 }
 WEEK_SCHEDULE_UNTIL_CANCELLED = {"de": "Bis aufgehoben", "en": "Until cancelled", "nl": "Tot annulering"}
+WEEK_SCHEDULE_NO_ENTRIES = {"de": "Keine Einträge", "en": "No entries", "nl": "Geen vermeldingen"}
+WEEK_SCHEDULE_MORE_ENTRIES = {"de": "weitere", "en": "more", "nl": "meer"}
 
 WEEK_SCHEDULE_VALUES = {
     "preset": {
@@ -678,9 +680,8 @@ async def async_setup_entry(
 
 
 class ComfoConnectWeeklyScheduleSensor(ComfoConnectEntity, SensorEntity):
-    """Expose one ComfoAir Q weekly schedule as sensor attributes."""
+    """Expose one ComfoAir Q weekly schedule as a readable sensor state and attributes."""
 
-    _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_entity_registry_enabled_default = True
     _attr_should_poll = True
 
@@ -691,7 +692,7 @@ class ComfoConnectWeeklyScheduleSensor(ComfoConnectEntity, SensorEntity):
         self._schedule_key = key
         self._attr_translation_key = f"weekly_schedule_{key}"
         self._attr_unique_id = f"{ccb.uuid}-weekly_schedule_{key}"
-        self._attr_native_value: int | None = None
+        self._attr_native_value: str | None = None
         self._attr_extra_state_attributes: dict[str, object] = {}
         self._schedule_available = True
         self._last_schedule_update = 0.0
@@ -715,7 +716,6 @@ class ComfoConnectWeeklyScheduleSensor(ComfoConnectEntity, SensorEntity):
             return
 
         self._schedule_available = True
-        self._attr_native_value = sum(entry.enabled for entry in entries)
         language = self.hass.config.language.split("-")[0].split("_")[0]
         if language not in {"de", "en", "nl"}:
             language = "en"
@@ -744,7 +744,22 @@ class ComfoConnectWeeklyScheduleSensor(ComfoConnectEntity, SensorEntity):
         self._attr_extra_state_attributes = {
             "entries": readable_entries,
             "raw_entries": [asdict(entry) for entry in entries],
+            "enabled_entries": len(readable_entries),
         }
+        display_entries = [
+            f"{item['day']} {item['from']}–{item['to']}: {item['value']}" + (" (+1)" if item.get("ends_next_day") else "")
+            for item in readable_entries
+        ]
+        summary = "; ".join(display_entries) or WEEK_SCHEDULE_NO_ENTRIES[language]
+        if len(summary) > 255:
+            for count in range(len(display_entries) - 1, 0, -1):
+                candidate = "; ".join(display_entries[:count]) + f"; +{len(display_entries) - count} {WEEK_SCHEDULE_MORE_ENTRIES[language]}"
+                if len(candidate) <= 255:
+                    summary = candidate
+                    break
+            else:
+                summary = summary[:252] + "..."
+        self._attr_native_value = summary
 
 
 class ComfoConnectSensor(ComfoConnectEntity, SensorEntity):
