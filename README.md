@@ -35,6 +35,8 @@ This integration supports the following additional features over the existing in
 
 **Note: Not all sensors are enabled by default. You can enable them on the integration page.**
 
+Entity IDs use ASCII transliterations (for example, `Kühlgrenzwert` becomes `kuehlgrenzwert`), while displayed names keep their localized characters. Existing generated IDs are updated when the integration is set up; review automations or dashboards that refer to the old IDs.
+
 ### Boost mode
 
 Choose a duration in Boost Mode to start a timer. Choose Off, or use Cancel boost, to stop it. Active reports a running timer; selecting it does not start or extend a timer. In automations, the options are `off`, `active` and the duration in minutes (`10` to `60`).
@@ -77,10 +79,19 @@ Enable the Warm, Normal and Cool profile temperature number entities to configur
 
 The easiest way to install this integration is through [HACS](https://hacs.xyz/).
 
-1. Add this repository (`https://github.com/michaelarnauts/home-assistant-comfoconnect`) as a custom repository in HACS.
-   See [here](https://hacs.xyz/docs/faq/custom_repositories) for more information.
-2. Install the `Zehnder ComfoAirQ` integration.
-3. Restart Home Assistant.
+This repository is a test fork of `michaelarnauts/home-assistant-comfoconnect`. Both use the same
+`comfoconnect` integration domain and `custom_components/comfoconnect` directory, so HACS cannot
+install them side by side.
+
+To try the test prereleases from this repository:
+
+1. If the upstream integration is installed, remove its integration package through HACS first.
+   Keep the configured integration entry under **Settings > Devices & services**; it can be reused
+   by this fork.
+2. Add `https://github.com/stixif/home-assistant-comfoconnect` as a custom repository in HACS with
+   the type **Integration**. See [the HACS instructions](https://hacs.xyz/docs/faq/custom_repositories).
+3. Enable beta versions in HACS and install the latest prerelease.
+4. Restart Home Assistant.
 
 If you have the existing `comfoconnect` integration installed, the configuration should be picked up, but you might need to change your existing sensors ids.
 You should also remove the old configuration from the `configuration.yaml` file.

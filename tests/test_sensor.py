@@ -5,19 +5,25 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from aiocomfoconnect.sensors import (
+    ADDITIONAL_SENSORS,
     SENSOR_COMFORTCONTROL_MODE,
     SENSOR_FAN_SUPPLY_FLOW,
     SENSOR_FAN_SUPPLY_SPEED,
+    SENSOR_PRESSURE_EXHAUST_FLOW,
     SENSOR_TEMPERATURE_EXTRACT,
     SENSOR_UNIT_AIRFLOW,
 )
+from custom_components.comfoconnect.binary_sensor import SENSOR_TYPES as BINARY_SENSOR_TYPES
+from custom_components.comfoconnect.const import DOMAIN
+from custom_components.comfoconnect.entity import sensor_translation_key_from_name
+from custom_components.comfoconnect.sensor import SENSOR_TYPES
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import STATE_UNKNOWN, Platform, UnitOfVolumeFlowRate
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed, snapshot_platform
 from syrupy.assertion import SnapshotAssertion
-from tests.conftest import push_sensor
+from tests.conftest import BRIDGE_UUID, push_sensor
 
 SUPPLY_FAN_SPEED = "sensor.comfoairq_supply_fan_speed"
 SUPPLY_AIRFLOW = "sensor.comfoairq_supply_airflow"
@@ -36,6 +42,24 @@ async def test_entities(
 ) -> None:
     """Test the sensor entities of the unit, with what the unit reports."""
     await snapshot_platform(hass, entity_registry, snapshot, init_integration.entry_id)
+
+
+def test_additional_library_sensors_are_exposed_as_diagnostics() -> None:
+    """Every new library reading has a disabled-by-default diagnostic entity."""
+    descriptions = {description.key: description for description in (*SENSOR_TYPES, *BINARY_SENSOR_TYPES)}
+    assert {sensor.id for sensor in ADDITIONAL_SENSORS} <= descriptions.keys()
+    assert all(descriptions[sensor.id].ccb_sensor is sensor for sensor in ADDITIONAL_SENSORS)
+    assert all(descriptions[sensor.id].name == sensor.name for sensor in ADDITIONAL_SENSORS)
+    assert all(descriptions[sensor.id].translation_key == sensor_translation_key_from_name(sensor.name) for sensor in ADDITIONAL_SENSORS)
+    assert all(not descriptions[sensor.id].entity_registry_enabled_default for sensor in ADDITIONAL_SENSORS)
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_additional_pressure_sensor_value(hass: HomeAssistant, entity_registry: er.EntityRegistry, init_integration: MockConfigEntry) -> None:
+    """An additional Q350 pressure-sensor reading is forwarded to its diagnostic entity."""
+    entity_id = entity_registry.async_get_entity_id(Platform.SENSOR, DOMAIN, f"{BRIDGE_UUID}-{SENSOR_PRESSURE_EXHAUST_FLOW}")
+    assert entity_id is not None
+    assert hass.states.get(entity_id).state == "32"
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")

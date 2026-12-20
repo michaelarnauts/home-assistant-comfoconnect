@@ -3,11 +3,24 @@
 from __future__ import annotations
 
 import logging
+import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import timedelta
 
+from aiocomfoconnect.const import (
+    SCHEDULE_BYPASS,
+    SCHEDULE_COMFOCOOL,
+    SCHEDULE_EXHAUST_ONLY,
+    SCHEDULE_MANUAL_MODE,
+    SCHEDULE_PRESET,
+    SCHEDULE_SUPPLY_ONLY,
+    SCHEDULE_TEMPERATURE_PROFILE,
+)
+from aiocomfoconnect.exceptions import AioComfoConnectError
+
 from aiocomfoconnect.sensors import (
+    ADDITIONAL_SENSORS,
     SENSOR_AIRFLOW_CONSTRAINTS,
     SENSOR_ANALOG_INPUT_1,
     SENSOR_ANALOG_INPUT_2,
@@ -87,7 +100,7 @@ from . import (
     find_co2_sensors,
 )
 from .const import DOMAIN
-from .entity import ComfoConnectEntity
+from .entity import ComfoConnectEntity, sensor_translation_key_from_name
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -95,6 +108,69 @@ _LOGGER = logging.getLogger(__name__)
 PARALLEL_UPDATES = 0
 
 MIN_TIME_BETWEEN_UPDATES = timedelta(seconds=10)
+WEEK_SCHEDULE_UPDATE_INTERVAL = timedelta(minutes=5)
+
+WEEK_SCHEDULES = {
+    "preset": SCHEDULE_PRESET,
+    "bypass": SCHEDULE_BYPASS,
+    "temperature_profile": SCHEDULE_TEMPERATURE_PROFILE,
+    "comfocool": SCHEDULE_COMFOCOOL,
+    "supply_only": SCHEDULE_SUPPLY_ONLY,
+    "exhaust_only": SCHEDULE_EXHAUST_ONLY,
+    "manual_mode": SCHEDULE_MANUAL_MODE,
+}
+
+WEEK_SCHEDULE_DAYS = {
+    0: {"de": "Jeden Tag", "en": "Every day", "nl": "Elke dag"},
+    1: {"de": "Montag", "en": "Monday", "nl": "Maandag"},
+    2: {"de": "Dienstag", "en": "Tuesday", "nl": "Dinsdag"},
+    3: {"de": "Mittwoch", "en": "Wednesday", "nl": "Woensdag"},
+    4: {"de": "Donnerstag", "en": "Thursday", "nl": "Donderdag"},
+    5: {"de": "Freitag", "en": "Friday", "nl": "Vrijdag"},
+    6: {"de": "Samstag", "en": "Saturday", "nl": "Zaterdag"},
+    7: {"de": "Sonntag", "en": "Sunday", "nl": "Zondag"},
+    8: {"de": "Werktags", "en": "Weekdays", "nl": "Werkdagen"},
+    9: {"de": "Wochenende", "en": "Weekend", "nl": "Weekend"},
+    10: {"de": "Kein Tag", "en": "No day", "nl": "Geen dag"},
+}
+WEEK_SCHEDULE_UNTIL_CANCELLED = {"de": "Bis aufgehoben", "en": "Until cancelled", "nl": "Tot annulering"}
+WEEK_SCHEDULE_NO_ENTRIES = {"de": "Keine Einträge", "en": "No entries", "nl": "Geen vermeldingen"}
+WEEK_SCHEDULE_MORE_ENTRIES = {"de": "weitere", "en": "more", "nl": "meer"}
+
+WEEK_SCHEDULE_VALUES = {
+    "preset": {
+        0: {"de": "Abwesend", "en": "Away", "nl": "Afwezig"},
+        1: {"de": "Niedrig", "en": "Low", "nl": "Laag"},
+        2: {"de": "Mittel", "en": "Medium", "nl": "Midden"},
+        3: {"de": "Hoch", "en": "High", "nl": "Hoog"},
+    },
+    "bypass": {
+        0: {"de": "Automatisch", "en": "Automatic", "nl": "Automatisch"},
+        1: {"de": "Ein", "en": "On", "nl": "Aan"},
+        2: {"de": "Aus", "en": "Off", "nl": "Uit"},
+    },
+    "temperature_profile": {
+        0: {"de": "Normal", "en": "Normal", "nl": "Normaal"},
+        1: {"de": "Kühl", "en": "Cool", "nl": "Koel"},
+        2: {"de": "Warm", "en": "Warm", "nl": "Warm"},
+    },
+    "comfocool": {
+        0: {"de": "Aus", "en": "Off", "nl": "Uit"},
+        1: {"de": "Ein", "en": "On", "nl": "Aan"},
+    },
+    "supply_only": {
+        0: {"de": "Aus", "en": "Off", "nl": "Uit"},
+        1: {"de": "Ein", "en": "On", "nl": "Aan"},
+    },
+    "exhaust_only": {
+        0: {"de": "Aus", "en": "Off", "nl": "Uit"},
+        1: {"de": "Ein", "en": "On", "nl": "Aan"},
+    },
+    "manual_mode": {
+        0: {"de": "Automatisch", "en": "Automatic", "nl": "Automatisch"},
+        1: {"de": "Manuell", "en": "Manual", "nl": "Handmatig"},
+    },
+}
 
 
 COMFORT_CONTROL_STATE = {
@@ -550,6 +626,33 @@ SENSOR_TYPES = (
     ),
 )
 
+ADDITIONAL_SENSOR_UNITS = {
+    "°C": UnitOfTemperature.CELSIUS,
+    "%": PERCENTAGE,
+    "s": UnitOfTime.SECONDS,
+}
+ADDITIONAL_SENSOR_DEVICE_CLASSES = {
+    "°C": SensorDeviceClass.TEMPERATURE,
+    "%": SensorDeviceClass.HUMIDITY,
+    "s": SensorDeviceClass.DURATION,
+}
+
+SENSOR_TYPES += tuple(
+    ComfoconnectSensorEntityDescription(
+        key=sensor.id,
+        name=sensor.name,
+        translation_key=sensor_translation_key_from_name(sensor.name),
+        native_unit_of_measurement=ADDITIONAL_SENSOR_UNITS.get(sensor.unit),
+        device_class=ADDITIONAL_SENSOR_DEVICE_CLASSES.get(sensor.unit),
+        state_class=SensorStateClass.MEASUREMENT if sensor.unit in ADDITIONAL_SENSOR_DEVICE_CLASSES else None,
+        ccb_sensor=sensor,
+        entity_registry_enabled_default=False,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
+    for sensor in ADDITIONAL_SENSORS
+    if sensor.value_fn is not bool
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -571,8 +674,92 @@ async def async_setup_entry(
         for node_id, sensor_id in find_co2_sensors(ccb)
         if node_id in ccb.node_devices
     ]
+    sensors += [ComfoConnectWeeklyScheduleSensor(ccb, key, subunit) for key, subunit in WEEK_SCHEDULES.items()]
 
     async_add_entities(sensors)
+
+
+class ComfoConnectWeeklyScheduleSensor(ComfoConnectEntity, SensorEntity):
+    """Expose one ComfoAir Q weekly schedule as a readable sensor state and attributes."""
+
+    _attr_entity_registry_enabled_default = True
+    _attr_should_poll = True
+
+    def __init__(self, ccb: ComfoConnectBridge, key: str, subunit: int) -> None:
+        """Initialize a schedule sensor for one schedule subunit."""
+        super().__init__(ccb)
+        self._subunit = subunit
+        self._schedule_key = key
+        self._attr_translation_key = f"weekly_schedule_{key}"
+        self._attr_unique_id = f"{ccb.uuid}-weekly_schedule_{key}"
+        self._attr_native_value: str | None = None
+        self._attr_extra_state_attributes: dict[str, object] = {}
+        self._schedule_available = True
+        self._last_schedule_update = 0.0
+
+    @property
+    def available(self) -> bool:
+        """Return whether the bridge and latest schedule read are available."""
+        return self._ccb.is_available and self._schedule_available
+
+    async def async_update(self) -> None:
+        """Read all ten entries of this weekly schedule."""
+        now = time.monotonic()
+        if now - self._last_schedule_update < WEEK_SCHEDULE_UPDATE_INTERVAL.total_seconds():
+            return
+        self._last_schedule_update = now
+        try:
+            entries = await self._ccb.get_week_schedule(self._subunit)
+        except AioComfoConnectError as err:
+            self._schedule_available = False
+            _LOGGER.debug("Could not read weekly schedule subunit %s: %s", self._subunit, err)
+            return
+
+        self._schedule_available = True
+        language = self.hass.config.language.split("-")[0].split("_")[0]
+        if language not in {"de", "en", "nl"}:
+            language = "en"
+
+        readable_entries = []
+        for entry in entries:
+            if not entry.enabled:
+                continue
+
+            start_minutes = entry.hour * 60 + entry.minute
+            schedule_entry = {
+                "day": WEEK_SCHEDULE_DAYS.get(entry.day, {}).get(language, f"Day {entry.day}"),
+                "from": f"{entry.hour:02}:{entry.minute:02}",
+                "value": WEEK_SCHEDULE_VALUES.get(self._schedule_key, {}).get(entry.value, {}).get(language, entry.value),
+                "value_raw": entry.value,
+                "duration_seconds": entry.duration,
+            }
+            if entry.duration < 0:
+                schedule_entry["to"] = WEEK_SCHEDULE_UNTIL_CANCELLED[language]
+            else:
+                end_minutes = start_minutes + (entry.duration + 59) // 60
+                schedule_entry["to"] = f"{end_minutes % (24 * 60) // 60:02}:{end_minutes % 60:02}"
+                schedule_entry["ends_next_day"] = end_minutes >= 24 * 60
+            readable_entries.append(schedule_entry)
+
+        self._attr_extra_state_attributes = {
+            "entries": readable_entries,
+            "raw_entries": [asdict(entry) for entry in entries],
+            "enabled_entries": len(readable_entries),
+        }
+        display_entries = [
+            f"{item['day']} {item['from']}–{item['to']}: {item['value']}" + (" (+1)" if item.get("ends_next_day") else "")
+            for item in readable_entries
+        ]
+        summary = "; ".join(display_entries) or WEEK_SCHEDULE_NO_ENTRIES[language]
+        if len(summary) > 255:
+            for count in range(len(display_entries) - 1, 0, -1):
+                candidate = "; ".join(display_entries[:count]) + f"; +{len(display_entries) - count} {WEEK_SCHEDULE_MORE_ENTRIES[language]}"
+                if len(candidate) <= 255:
+                    summary = candidate
+                    break
+            else:
+                summary = summary[:252] + "..."
+        self._attr_native_value = summary
 
 
 class ComfoConnectSensor(ComfoConnectEntity, SensorEntity):

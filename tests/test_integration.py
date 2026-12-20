@@ -11,9 +11,7 @@ from __future__ import annotations
 
 import importlib
 import json
-import re
 import tomllib
-from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import pytest
@@ -61,19 +59,10 @@ def test_manifest_version_matches_pyproject(manifest: dict) -> None:
     assert manifest["version"] == pyproject["tool"]["poetry"]["version"]
 
 
-def test_requirements_match_the_installed_library(manifest: dict) -> None:
-    """
-    Test that we import the library version we pin.
+def test_requirements_use_the_upstream_library_master(manifest: dict) -> None:
+    """The integration and its development environment use the upstream library master branch."""
+    repository = "https://github.com/michaelarnauts/aiocomfoconnect.git"
+    pyproject = tomllib.loads(PYPROJECT_PATH.read_text(encoding="utf-8"))
 
-    The modules above are imported against whatever is installed, so this makes sure that is the
-    version users get, instead of the tests passing against something newer than the pin.
-    """
-    for requirement in manifest["requirements"]:
-        name, pinned = re.match(r"([\w-]+)==(.+)", requirement).groups()
-
-        try:
-            installed = version(name)
-        except PackageNotFoundError:
-            pytest.skip(f"{name} is not installed")
-
-        assert installed == pinned, f"{name} {installed} is installed, but the manifest pins {pinned}"
+    assert manifest["requirements"] == [f"aiocomfoconnect @ git+{repository}@master"]
+    assert pyproject["tool"]["poetry"]["dependencies"]["aiocomfoconnect"] == {"git": repository, "branch": "master"}

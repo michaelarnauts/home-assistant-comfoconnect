@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 from aiocomfoconnect.sensors import SENSOR_TEMPERATURE_EXTRACT
@@ -13,6 +14,7 @@ from custom_components.comfoconnect.binary_sensor import SENSOR_TYPES as BINARY_
 from custom_components.comfoconnect.binary_sensor import ComfoConnectAlarmBinarySensor
 from custom_components.comfoconnect.button import BUTTON_TYPES
 from custom_components.comfoconnect.const import DOMAIN
+from custom_components.comfoconnect.entity import transliterate_entity_id_name
 from custom_components.comfoconnect.fan import PRESET_MODES, ComfoConnectFan
 from custom_components.comfoconnect.number import NUMBER_TYPES
 from custom_components.comfoconnect.select import SELECT_TYPES
@@ -30,7 +32,34 @@ TRANSLATION_KEY = re.compile(r"^(?!.+[_-]{2})(?![_-])[a-z0-9-_]+(?<![_-])$")
 
 def load(name: str) -> dict:
     """Return the entity translations of a translation file."""
-    return json.loads((COMPONENT / name).read_text())["entity"]
+    return json.loads((COMPONENT / name).read_text(encoding="utf-8"))["entity"]
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("Kühlperiode", "Kuehlperiode"),
+        ("Straße", "Strasse"),
+        ("Äußere Lüftung", "Aeussere Lueftung"),
+    ],
+)
+def test_entity_id_names_are_transliterated(name: str, expected: str) -> None:
+    """German characters are expanded for entity IDs."""
+    assert transliterate_entity_id_name(name) == expected
+
+
+def test_german_translation_names_keep_umlauts() -> None:
+    """Visible entity names retain proper German Unicode characters."""
+    translations = load("translations/de.json")
+
+    assert translations["binary_sensor"]["cooling_season_active"]["name"] == "Kühlperiode aktiv"
+    assert translations["number"]["rmot_cooling"]["name"] == "Kühlgrenzwert RMOT"
+    assert all(
+        "?" not in item["name"] and "\ufffd" not in item["name"]
+        for platform in translations.values()
+        for item in platform.values()
+        if isinstance(item, dict) and "name" in item
+    )
 
 
 @pytest.mark.parametrize("name", ["strings.json", "translations/en.json", "translations/nl.json", "translations/de.json"])
@@ -112,3 +141,43 @@ async def test_translated_names_keep_registered_entity_ids(
     assert hass.states.get("button.comfoairq_cancel_boost").attributes["friendly_name"] == button_name
     sensor = entity_registry.async_get_entity_id(Platform.SENSOR, DOMAIN, SENSOR_UNIQUE_ID)
     assert hass.states.get(sensor).attributes["friendly_name"] == sensor_name
+
+
+@pytest.fixture
+async def init_integration_with_legacy_german_entity_id(
+    hass: HomeAssistant,
+    enable_custom_integrations: None,
+    mock_config_entry: MockConfigEntry,
+    mock_comfoconnect,
+    entity_registry: er.EntityRegistry,
+    entity_registry_enabled_by_default: None,
+    in_language: None,
+) -> MockConfigEntry:
+    """Set up a German entity that was previously registered with a non-transliterated ID."""
+    mock_config_entry.add_to_hass(hass)
+    description = next(description for description in BINARY_SENSOR_TYPES if description.translation_key == "cooling_season_active")
+    entity_registry.async_get_or_create(
+        Platform.BINARY_SENSOR,
+        DOMAIN,
+        f"{BRIDGE_UUID}-{description.key}",
+        config_entry=mock_config_entry,
+        suggested_object_id="comfoairq_kuhlperiode_aktiv",
+    )
+    with patch("custom_components.comfoconnect.PLATFORMS", [Platform.BINARY_SENSOR]):
+        assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+        await hass.async_block_till_done()
+    return mock_config_entry
+
+
+@pytest.mark.parametrize("language", ["de"])
+async def test_existing_entity_id_is_transliterated_but_name_keeps_umlaut(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    init_integration_with_legacy_german_entity_id: MockConfigEntry,
+) -> None:
+    """Rename a registered German entity ID without transliterating its visible name."""
+    description = next(description for description in BINARY_SENSOR_TYPES if description.translation_key == "cooling_season_active")
+    entity_id = entity_registry.async_get_entity_id(Platform.BINARY_SENSOR, DOMAIN, f"{BRIDGE_UUID}-{description.key}")
+
+    assert entity_id == "binary_sensor.comfoairq_kuehlperiode_aktiv"
+    assert hass.states.get(entity_id).attributes["friendly_name"] == "ComfoAirQ Kühlperiode aktiv"

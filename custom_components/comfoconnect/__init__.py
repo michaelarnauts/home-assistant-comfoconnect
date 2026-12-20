@@ -25,6 +25,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import service
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.typing import ConfigType
@@ -185,6 +186,20 @@ async def async_setup_entry(hass: HomeAssistant, entry: ComfoConnectConfigEntry)
         raise
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    from .entity import transliterate_entity_id_name
+
+    entity_registry = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(entity_registry, entry.entry_id):
+        if entity.name is not None or entity.original_name is None:
+            continue
+        if transliterate_entity_id_name(entity.original_name) == entity.original_name:
+            continue
+        new_entity_id = entity_registry.async_regenerate_entity_id(entity)
+        if new_entity_id == entity.entity_id:
+            continue
+        _LOGGER.info("Transliterating entity ID %s to %s", entity.entity_id, new_entity_id)
+        entity_registry.async_update_entity(entity.entity_id, new_entity_id=new_entity_id)
 
     # Disconnect when shutting down
     async def disconnect_bridge(event):

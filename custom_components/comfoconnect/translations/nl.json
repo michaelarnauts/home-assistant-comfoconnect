@@ -71,6 +71,21 @@
             },
             "active_alarms": {
                 "name": "Huidige fouten"
+            },
+            "alarm_flag": {
+                "name": "Alarmstatus"
+            },
+            "valve_standby_and_safe": {
+                "name": "Kleppen: stand-by en veilig"
+            },
+            "exhaust_fan_enabled": {
+                "name": "Afvoerventilator ingeschakeld"
+            },
+            "supply_fan_enabled": {
+                "name": "Toevoerventilator ingeschakeld"
+            },
+            "comfocool_on_request": {
+                "name": "ComfoCool-aanvraag"
             }
         },
         "button": {
@@ -362,6 +377,145 @@
                     "active": "Actief",
                     "overruling": "Heeft voorrang"
                 }
+            },
+            "extract_air_valve_position_raw": {
+                "name": "Positie afvoerluchtklep (ruwe waarde)"
+            },
+            "bypass_preheater_valve_position_raw": {
+                "name": "Positie bypass-/voorverwarmerklep (ruwe waarde)"
+            },
+            "user_menu_level": {
+                "name": "Menuniveau"
+            },
+            "commissioning_wizard_step": {
+                "name": "Stap van de inbedrijfstellingswizard"
+            },
+            "room_temperature_t10": {
+                "name": "Kamertemperatuur (T10)"
+            },
+            "room_humidity_h10_50_when_no_room_sensor_is_present": {
+                "name": "Kamervochtigheid (H10; 50 zonder kamersensor)"
+            },
+            "exhaust_pressure_sensor_p12_mass_flow": {
+                "name": "Massastroom afvoersensor (P12)"
+            },
+            "supply_pressure_sensor_p22_mass_flow": {
+                "name": "Massastroom toevoersensor (P22)"
+            },
+            "bypass_active_schedule_entry": {
+                "name": "Actieve bypass-schema-invoer"
+            },
+            "temperature_profile_active_schedule_entry": {
+                "name": "Actieve temperatuurprofiel-schema-invoer"
+            },
+            "standby_active_schedule_entry": {
+                "name": "Actieve stand-by-schema-invoer"
+            },
+            "exhaust_fan_off_active_schedule_entry": {
+                "name": "Actieve schema-invoer afvoerventilator uit"
+            },
+            "supply_fan_off_active_schedule_entry": {
+                "name": "Actieve schema-invoer toevoerventilator uit"
+            },
+            "manual_mode_active_schedule_entry": {
+                "name": "Actieve schema-invoer handmatige modus"
+            },
+            "hood_active_schedule_entry": {
+                "name": "Actieve schema-invoer afzuigkap"
+            },
+            "postheater_active_schedule_entry": {
+                "name": "Actieve schema-invoer naverwarmer"
+            },
+            "bypass_active_timer": {
+                "name": "Actieve bypass-timer"
+            },
+            "temperature_profile_active_timer": {
+                "name": "Actieve temperatuurprofiel-timer"
+            },
+            "standby_active_timer": {
+                "name": "Actieve stand-by-timer"
+            },
+            "hood_active_timer": {
+                "name": "Actieve afzuigkap-timer"
+            },
+            "postheater_active_timer": {
+                "name": "Actieve naverwarmer-timer"
+            },
+            "standby_value": {
+                "name": "Stand-bywaarde"
+            },
+            "comfocool_value": {
+                "name": "ComfoCool-waarde"
+            },
+            "manual_mode_value": {
+                "name": "Waarde handmatige modus"
+            },
+            "hood_value": {
+                "name": "Waarde afzuigkap"
+            },
+            "postheater_value": {
+                "name": "Waarde naverwarmer"
+            },
+            "temperature_profile_timer_remaining": {
+                "name": "Resterende looptijd temperatuurprofiel-timer"
+            },
+            "standby_timer_remaining": {
+                "name": "Resterende looptijd stand-by-timer"
+            },
+            "manual_mode_timer_remaining": {
+                "name": "Resterende looptijd timer handmatige modus"
+            },
+            "hood_timer_remaining": {
+                "name": "Resterende looptijd afzuigkap-timer"
+            },
+            "postheater_timer_remaining": {
+                "name": "Resterende looptijd naverwarmer-timer"
+            },
+            "bypass_enabled_schedule_entries": {
+                "name": "Ingeschakelde bypass-schema-items"
+            },
+            "temperature_profile_enabled_schedule_entries": {
+                "name": "Ingeschakelde temperatuurprofiel-schema-items"
+            },
+            "standby_enabled_schedule_entries": {
+                "name": "Ingeschakelde stand-by-schema-items"
+            },
+            "exhaust_fan_off_enabled_schedule_entries": {
+                "name": "Ingeschakelde schema-items afvoerventilator uit"
+            },
+            "supply_fan_off_enabled_schedule_entries": {
+                "name": "Ingeschakelde schema-items toevoerventilator uit"
+            },
+            "manual_mode_enabled_schedule_entries": {
+                "name": "Ingeschakelde schema-items handmatige modus"
+            },
+            "hood_enabled_schedule_entries": {
+                "name": "Ingeschakelde schema-items afzuigkap"
+            },
+            "postheater_enabled_schedule_entries": {
+                "name": "Ingeschakelde schema-items naverwarmer"
+            },
+            "weekly_schedule_preset": {"name": "Weekplanning ventilatiestand"},
+            "weekly_schedule_bypass": {"name": "Weekplanning bypass"},
+            "weekly_schedule_temperature_profile": {"name": "Weekplanning temperatuurprofiel"},
+            "weekly_schedule_comfocool": {"name": "Weekplanning ComfoCool"},
+            "weekly_schedule_supply_only": {"name": "Weekplanning alleen toevoer"},
+            "weekly_schedule_exhaust_only": {"name": "Weekplanning alleen afvoer"},
+            "weekly_schedule_manual_mode": {"name": "Weekplanning handmatige modus"},
+            "temperature_profile_running_timers": {
+                "name": "Lopende temperatuurprofiel-timers"
+            },
+            "standby_running_timers": {
+                "name": "Lopende stand-by-timers"
+            },
+            "manual_mode_running_timers": {
+                "name": "Lopende timers handmatige modus"
+            },
+            "hood_running_timers": {
+                "name": "Lopende afzuigkap-timers"
+            },
+            "postheater_running_timers": {
+                "name": "Lopende naverwarmer-timers"
             }
         }
     },

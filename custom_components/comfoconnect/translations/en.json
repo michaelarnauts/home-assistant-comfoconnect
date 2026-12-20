@@ -71,6 +71,21 @@
             },
             "active_alarms": {
                 "name": "Active alarms"
+            },
+            "alarm_flag": {
+                "name": "Alarm flag"
+            },
+            "valve_standby_and_safe": {
+                "name": "Valve standby and safe"
+            },
+            "exhaust_fan_enabled": {
+                "name": "Exhaust fan enabled"
+            },
+            "supply_fan_enabled": {
+                "name": "Supply fan enabled"
+            },
+            "comfocool_on_request": {
+                "name": "ComfoCool on request"
             }
         },
         "button": {
@@ -362,6 +377,145 @@
                     "active": "Active",
                     "overruling": "Overruling"
                 }
+            },
+            "extract_air_valve_position_raw": {
+                "name": "Extract-air valve position (raw)"
+            },
+            "bypass_preheater_valve_position_raw": {
+                "name": "Bypass/preheater valve position (raw)"
+            },
+            "user_menu_level": {
+                "name": "User menu level"
+            },
+            "commissioning_wizard_step": {
+                "name": "Commissioning wizard step"
+            },
+            "room_temperature_t10": {
+                "name": "Room temperature (T10)"
+            },
+            "room_humidity_h10_50_when_no_room_sensor_is_present": {
+                "name": "Room humidity (H10; 50 when no room sensor is present)"
+            },
+            "exhaust_pressure_sensor_p12_mass_flow": {
+                "name": "Exhaust pressure sensor (P12) mass flow"
+            },
+            "supply_pressure_sensor_p22_mass_flow": {
+                "name": "Supply pressure sensor (P22) mass flow"
+            },
+            "bypass_active_schedule_entry": {
+                "name": "Bypass active schedule entry"
+            },
+            "temperature_profile_active_schedule_entry": {
+                "name": "Temperature profile active schedule entry"
+            },
+            "standby_active_schedule_entry": {
+                "name": "Standby active schedule entry"
+            },
+            "exhaust_fan_off_active_schedule_entry": {
+                "name": "Exhaust fan off active schedule entry"
+            },
+            "supply_fan_off_active_schedule_entry": {
+                "name": "Supply fan off active schedule entry"
+            },
+            "manual_mode_active_schedule_entry": {
+                "name": "Manual mode active schedule entry"
+            },
+            "hood_active_schedule_entry": {
+                "name": "Hood active schedule entry"
+            },
+            "postheater_active_schedule_entry": {
+                "name": "Postheater active schedule entry"
+            },
+            "bypass_active_timer": {
+                "name": "Bypass active timer"
+            },
+            "temperature_profile_active_timer": {
+                "name": "Temperature profile active timer"
+            },
+            "standby_active_timer": {
+                "name": "Standby active timer"
+            },
+            "hood_active_timer": {
+                "name": "Hood active timer"
+            },
+            "postheater_active_timer": {
+                "name": "Postheater active timer"
+            },
+            "standby_value": {
+                "name": "Standby value"
+            },
+            "comfocool_value": {
+                "name": "ComfoCool value"
+            },
+            "manual_mode_value": {
+                "name": "Manual mode value"
+            },
+            "hood_value": {
+                "name": "Hood value"
+            },
+            "postheater_value": {
+                "name": "Postheater value"
+            },
+            "temperature_profile_timer_remaining": {
+                "name": "Temperature profile timer remaining"
+            },
+            "standby_timer_remaining": {
+                "name": "Standby timer remaining"
+            },
+            "manual_mode_timer_remaining": {
+                "name": "Manual mode timer remaining"
+            },
+            "hood_timer_remaining": {
+                "name": "Hood timer remaining"
+            },
+            "postheater_timer_remaining": {
+                "name": "Postheater timer remaining"
+            },
+            "bypass_enabled_schedule_entries": {
+                "name": "Bypass enabled schedule entries"
+            },
+            "temperature_profile_enabled_schedule_entries": {
+                "name": "Temperature profile enabled schedule entries"
+            },
+            "standby_enabled_schedule_entries": {
+                "name": "Standby enabled schedule entries"
+            },
+            "exhaust_fan_off_enabled_schedule_entries": {
+                "name": "Exhaust fan off enabled schedule entries"
+            },
+            "supply_fan_off_enabled_schedule_entries": {
+                "name": "Supply fan off enabled schedule entries"
+            },
+            "manual_mode_enabled_schedule_entries": {
+                "name": "Manual mode enabled schedule entries"
+            },
+            "hood_enabled_schedule_entries": {
+                "name": "Hood enabled schedule entries"
+            },
+            "postheater_enabled_schedule_entries": {
+                "name": "Postheater enabled schedule entries"
+            },
+            "weekly_schedule_preset": {"name": "Weekly schedule preset"},
+            "weekly_schedule_bypass": {"name": "Weekly schedule bypass"},
+            "weekly_schedule_temperature_profile": {"name": "Weekly schedule temperature profile"},
+            "weekly_schedule_comfocool": {"name": "Weekly schedule ComfoCool"},
+            "weekly_schedule_supply_only": {"name": "Weekly schedule supply only"},
+            "weekly_schedule_exhaust_only": {"name": "Weekly schedule exhaust only"},
+            "weekly_schedule_manual_mode": {"name": "Weekly schedule manual mode"},
+            "temperature_profile_running_timers": {
+                "name": "Temperature profile running timers"
+            },
+            "standby_running_timers": {
+                "name": "Standby running timers"
+            },
+            "manual_mode_running_timers": {
+                "name": "Manual mode running timers"
+            },
+            "hood_running_timers": {
+                "name": "Hood running timers"
+            },
+            "postheater_running_timers": {
+                "name": "Postheater running timers"
             }
         }
     },

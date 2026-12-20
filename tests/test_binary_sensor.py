@@ -1,7 +1,7 @@
 """Test the binary sensor platform."""
 
 import pytest
-from aiocomfoconnect.sensors import SENSOR_SEASON_COOLING_ACTIVE
+from aiocomfoconnect.sensors import SENSOR_ALARM_FLAG, SENSOR_SEASON_COOLING_ACTIVE
 from custom_components.comfoconnect import EVENT_COMFOCONNECT_ALARM
 from custom_components.comfoconnect.const import DOMAIN
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN, Platform
@@ -113,3 +113,18 @@ async def test_binary_sensor_follows_the_unit(hass: HomeAssistant, init_integrat
     await hass.async_block_till_done()
 
     assert hass.states.get("binary_sensor.comfoairq_cooling_season_active").state == expected
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_alarm_flag_pdo_is_a_problem_binary_sensor(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry, init_integration: MockConfigEntry
+) -> None:
+    """The new simple alarm PDO is exposed as a problem binary sensor."""
+    entity_id = entity_registry.async_get_entity_id(Platform.BINARY_SENSOR, DOMAIN, f"{BRIDGE_UUID}-{SENSOR_ALARM_FLAG}")
+    assert entity_id is not None
+
+    push_sensor(init_integration, SENSOR_ALARM_FLAG, True)
+    await hass.async_block_till_done()
+
+    assert hass.states.get(entity_id).state == STATE_ON
+    assert hass.states.get(entity_id).attributes["device_class"] == "problem"

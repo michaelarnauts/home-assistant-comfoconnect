@@ -6,6 +6,8 @@ import logging
 from dataclasses import dataclass
 
 from aiocomfoconnect.sensors import (
+    ADDITIONAL_SENSORS,
+    SENSOR_ALARM_FLAG,
     SENSOR_COMFOCOOL_STATE,
     SENSOR_COMFOFOND_GHE_PRESENT,
     SENSOR_POSTHEATER_PRESENT,
@@ -32,7 +34,7 @@ from . import (
     ComfoConnectBridge,
     ComfoConnectConfigEntry,
 )
-from .entity import ComfoConnectEntity
+from .entity import ComfoConnectEntity, sensor_translation_key_from_name
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -88,6 +90,20 @@ SENSOR_TYPES = (
         entity_registry_enabled_default=False,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+)
+
+SENSOR_TYPES += tuple(
+    ComfoconnectBinarySensorEntityDescription(
+        key=sensor.id,
+        name=sensor.name,
+        translation_key=sensor_translation_key_from_name(sensor.name),
+        device_class=BinarySensorDeviceClass.PROBLEM if sensor.id == SENSOR_ALARM_FLAG else None,
+        ccb_sensor=sensor,
+        entity_registry_enabled_default=False,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
+    for sensor in ADDITIONAL_SENSORS
+    if sensor.value_fn is bool
 )
 
 

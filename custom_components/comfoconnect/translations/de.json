@@ -71,6 +71,21 @@
             },
             "active_alarms": {
                 "name": "Aktive Alarme"
+            },
+            "alarm_flag": {
+                "name": "Alarmstatus"
+            },
+            "valve_standby_and_safe": {
+                "name": "Ventile: Standby und sicher"
+            },
+            "exhaust_fan_enabled": {
+                "name": "Abluftventilator freigegeben"
+            },
+            "supply_fan_enabled": {
+                "name": "Zuluftventilator freigegeben"
+            },
+            "comfocool_on_request": {
+                "name": "ComfoCool-Anforderung"
             }
         },
         "button": {
@@ -362,6 +377,145 @@
                     "active": "Aktiv",
                     "overruling": "Übersteuert"
                 }
+            },
+            "extract_air_valve_position_raw": {
+                "name": "Abluftventilposition (Rohwert)"
+            },
+            "bypass_preheater_valve_position_raw": {
+                "name": "Bypass-/Vorheizregisterventilposition (Rohwert)"
+            },
+            "user_menu_level": {
+                "name": "Menüebene"
+            },
+            "commissioning_wizard_step": {
+                "name": "Schritt des Inbetriebnahme-Assistenten"
+            },
+            "room_temperature_t10": {
+                "name": "Raumtemperatur (T10)"
+            },
+            "room_humidity_h10_50_when_no_room_sensor_is_present": {
+                "name": "Raumfeuchte (H10; 50 ohne Raumsensor)"
+            },
+            "exhaust_pressure_sensor_p12_mass_flow": {
+                "name": "Massestrom Abluftsensor (P12)"
+            },
+            "supply_pressure_sensor_p22_mass_flow": {
+                "name": "Massestrom Zuluftsensor (P22)"
+            },
+            "bypass_active_schedule_entry": {
+                "name": "Aktiver Bypass-Zeitplaneintrag"
+            },
+            "temperature_profile_active_schedule_entry": {
+                "name": "Aktiver Temperaturprofil-Zeitplaneintrag"
+            },
+            "standby_active_schedule_entry": {
+                "name": "Aktiver Standby-Zeitplaneintrag"
+            },
+            "exhaust_fan_off_active_schedule_entry": {
+                "name": "Aktiver Zeitplaneintrag Abluftventilator aus"
+            },
+            "supply_fan_off_active_schedule_entry": {
+                "name": "Aktiver Zeitplaneintrag Zuluftventilator aus"
+            },
+            "manual_mode_active_schedule_entry": {
+                "name": "Aktiver Zeitplaneintrag manueller Modus"
+            },
+            "hood_active_schedule_entry": {
+                "name": "Aktiver Zeitplaneintrag Dunstabzugshaube"
+            },
+            "postheater_active_schedule_entry": {
+                "name": "Aktiver Zeitplaneintrag Nachheizregister"
+            },
+            "bypass_active_timer": {
+                "name": "Aktiver Bypass-Timer"
+            },
+            "temperature_profile_active_timer": {
+                "name": "Aktiver Temperaturprofil-Timer"
+            },
+            "standby_active_timer": {
+                "name": "Aktiver Standby-Timer"
+            },
+            "hood_active_timer": {
+                "name": "Aktiver Dunstabzugshauben-Timer"
+            },
+            "postheater_active_timer": {
+                "name": "Aktiver Nachheizregister-Timer"
+            },
+            "standby_value": {
+                "name": "Standby-Wert"
+            },
+            "comfocool_value": {
+                "name": "ComfoCool-Wert"
+            },
+            "manual_mode_value": {
+                "name": "Wert manueller Modus"
+            },
+            "hood_value": {
+                "name": "Wert Dunstabzugshaube"
+            },
+            "postheater_value": {
+                "name": "Wert Nachheizregister"
+            },
+            "temperature_profile_timer_remaining": {
+                "name": "Restlaufzeit Temperaturprofil-Timer"
+            },
+            "standby_timer_remaining": {
+                "name": "Restlaufzeit Standby-Timer"
+            },
+            "manual_mode_timer_remaining": {
+                "name": "Restlaufzeit Timer manueller Modus"
+            },
+            "hood_timer_remaining": {
+                "name": "Restlaufzeit Dunstabzugshauben-Timer"
+            },
+            "postheater_timer_remaining": {
+                "name": "Restlaufzeit Nachheizregister-Timer"
+            },
+            "bypass_enabled_schedule_entries": {
+                "name": "Aktivierte Bypass-Zeitplaneinträge"
+            },
+            "temperature_profile_enabled_schedule_entries": {
+                "name": "Aktivierte Temperaturprofil-Zeitplaneinträge"
+            },
+            "standby_enabled_schedule_entries": {
+                "name": "Aktivierte Standby-Zeitplaneinträge"
+            },
+            "exhaust_fan_off_enabled_schedule_entries": {
+                "name": "Aktivierte Zeitplaneinträge Abluftventilator aus"
+            },
+            "supply_fan_off_enabled_schedule_entries": {
+                "name": "Aktivierte Zeitplaneinträge Zuluftventilator aus"
+            },
+            "manual_mode_enabled_schedule_entries": {
+                "name": "Aktivierte Zeitplaneinträge manueller Modus"
+            },
+            "hood_enabled_schedule_entries": {
+                "name": "Aktivierte Zeitplaneinträge Dunstabzugshaube"
+            },
+            "postheater_enabled_schedule_entries": {
+                "name": "Aktivierte Zeitplaneinträge Nachheizregister"
+            },
+            "weekly_schedule_preset": {"name": "Wochenplan Lüftungsstufe"},
+            "weekly_schedule_bypass": {"name": "Wochenplan Bypass"},
+            "weekly_schedule_temperature_profile": {"name": "Wochenplan Temperaturprofil"},
+            "weekly_schedule_comfocool": {"name": "Wochenplan ComfoCool"},
+            "weekly_schedule_supply_only": {"name": "Wochenplan Nur Zuluft"},
+            "weekly_schedule_exhaust_only": {"name": "Wochenplan Nur Abluft"},
+            "weekly_schedule_manual_mode": {"name": "Wochenplan Manueller Modus"},
+            "temperature_profile_running_timers": {
+                "name": "Laufende Temperaturprofil-Timer"
+            },
+            "standby_running_timers": {
+                "name": "Laufende Standby-Timer"
+            },
+            "manual_mode_running_timers": {
+                "name": "Laufende Timer manueller Modus"
+            },
+            "hood_running_timers": {
+                "name": "Laufende Dunstabzugshauben-Timer"
+            },
+            "postheater_running_timers": {
+                "name": "Laufende Nachheizregister-Timer"
             }
         }
     },
