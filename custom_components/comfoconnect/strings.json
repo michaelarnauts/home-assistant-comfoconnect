@@ -378,6 +378,13 @@
           "overruling": "Overruling"
         }
       },
+      "weekly_schedule_preset": {"name": "Weekly schedule preset"},
+      "weekly_schedule_bypass": {"name": "Weekly schedule bypass"},
+      "weekly_schedule_temperature_profile": {"name": "Weekly schedule temperature profile"},
+      "weekly_schedule_comfocool": {"name": "Weekly schedule ComfoCool"},
+      "weekly_schedule_supply_only": {"name": "Weekly schedule supply only"},
+      "weekly_schedule_exhaust_only": {"name": "Weekly schedule exhaust only"},
+      "weekly_schedule_manual_mode": {"name": "Weekly schedule manual mode"},
       "extract_air_valve_position_raw": {
         "name": "Extract-air valve position (raw)"
       },

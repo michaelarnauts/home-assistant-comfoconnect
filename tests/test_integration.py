@@ -59,10 +59,11 @@ def test_manifest_version_matches_pyproject(manifest: dict) -> None:
     assert manifest["version"] == pyproject["tool"]["poetry"]["version"]
 
 
-def test_requirements_use_the_library_test_branch(manifest: dict) -> None:
-    """The integration and its development environment both use the requested library branch."""
+def test_requirements_use_the_library_test_revision(manifest: dict) -> None:
+    """The integration and its development environment use the same tested library revision."""
     repository = "https://github.com/stixif/aiocomfoconnect.git"
+    revision = "335837fc23ab8bd8b44f9e9ce45763746fc87624"
     pyproject = tomllib.loads(PYPROJECT_PATH.read_text(encoding="utf-8"))
 
-    assert manifest["requirements"] == [f"aiocomfoconnect @ git+{repository}@test"]
-    assert pyproject["tool"]["poetry"]["dependencies"]["aiocomfoconnect"] == {"git": repository, "branch": "test"}
+    assert manifest["requirements"] == [f"aiocomfoconnect @ git+{repository}@{revision}"]
+    assert pyproject["tool"]["poetry"]["dependencies"]["aiocomfoconnect"] == {"git": repository, "rev": revision}
