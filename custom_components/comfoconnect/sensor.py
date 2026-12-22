@@ -101,6 +101,8 @@ PARALLEL_UPDATES = 0
 
 MIN_TIME_BETWEEN_UPDATES = timedelta(seconds=10)
 
+# How far a newly read end of the active preset can be off the one shown and still be the same end.
+END_TOLERANCE = timedelta(seconds=2)
 
 # The timer of the preset schedule that sets the fan speed, as the unit reports it on SENSOR_OPERATING_MODE_2. In auto (255) no
 # timer runs and the unit follows its week schedule; a speed changed in auto mode is a temporary override (timer 1).
@@ -788,6 +790,10 @@ class ComfoConnectPresetEndSensor(ComfoConnectEntity, SensorEntity):
                     end = dt_util.utcnow().replace(microsecond=0) + timedelta(seconds=timer.remaining)
         # The unit can push another preset while the timer is read; only the end of the latest one is shown.
         if preset != self._preset:
+            return
+        # The same preset can come again, e.g. when the second entity that follows it registers. Read a moment later, its end
+        # can be a second off, since the unit counts its seconds on its own, so an end that close to the one shown is kept.
+        if end is not None and self._attr_native_value is not None and abs(end - self._attr_native_value) <= END_TOLERANCE:
             return
         self._attr_native_value = end
         self.async_write_ha_state()

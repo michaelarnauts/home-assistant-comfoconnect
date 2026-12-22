@@ -175,6 +175,31 @@ async def test_active_preset_end(
     assert hass.states.get(ACTIVE_PRESET_END).state == end.isoformat()
 
 
+@pytest.mark.parametrize(("later", "remaining", "moved"), [(1, 7200, False), (2, 7197, False), (600, 7200, True)])
+async def test_active_preset_end_pushed_again(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    mock_comfoconnect: dict[str, MagicMock],
+    init_integration: MockConfigEntry,
+    later: int,
+    remaining: int,
+    moved: bool,
+) -> None:
+    """Test that the same preset pushed again keeps its end when the new one is a second or two off, and shows a new end."""
+    mock_comfoconnect["get_timer"].return_value = TimerEntry(True, 0, 7200, 7200, 2)
+    push_sensor(init_integration, SENSOR_OPERATING_MODE_2, 1)
+    await hass.async_block_till_done()
+    end = hass.states.get(ACTIVE_PRESET_END).state
+
+    freezer.tick(timedelta(seconds=later))
+    mock_comfoconnect["get_timer"].return_value = TimerEntry(True, 0, 7200, remaining, 2)
+    push_sensor(init_integration, SENSOR_OPERATING_MODE_2, 1)
+    await hass.async_block_till_done()
+
+    new_end = (dt_util.utcnow().replace(microsecond=0) + timedelta(seconds=remaining)).isoformat()
+    assert hass.states.get(ACTIVE_PRESET_END).state == (new_end if moved else end)
+
+
 @pytest.mark.parametrize(
     ("preset", "timer"),
     [
